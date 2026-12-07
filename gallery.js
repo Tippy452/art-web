@@ -174,8 +174,9 @@
     token = tokenInput.value.trim();
     tokenInput.value = '';
     try {
-      const user = await github('/user');
-      if (user.login.toLowerCase() !== 'tippy452') throw new Error('This editor is restricted to the gallery owner’s GitHub account.');
+      await github('/user');
+      const repository = await github(`/repos/${repo}`);
+      if (!repository.permissions || !repository.permissions.push) throw new Error('This GitHub account does not have permission to edit the gallery repository.');
       const data = await github(`/repos/${repo}/contents/gallery.json?ref=main`);
       const items = JSON.parse(decodeText(data.content));
       if (!Array.isArray(items) || !data.sha) throw new Error('GitHub returned invalid gallery data.');
@@ -246,11 +247,11 @@
 
   artForm.addEventListener('submit', async event => {
     event.preventDefault();
-    const saveButton = document.getElementById('save-art');
     const file = fileInput.files[0];
     const index = select.value === 'new' ? -1 : Number(select.value);
     let uploadedFiles = false;
-    saveButton.disabled = true;
+    const controls = artForm.querySelectorAll('input, select, button');
+    controls.forEach(control => { control.disabled = true; });
     ownerStatus.textContent = 'Saving artwork to GitHub…';
     try {
       if (file && !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Choose a JPEG, PNG, or WebP image.');
@@ -284,7 +285,7 @@
     } catch (error) {
       ownerStatus.textContent = `Could not save artwork: ${error.message}${uploadedFiles ? ' Image files were uploaded but the gallery may not have been updated; retrying may leave unused files in the repository.' : ''}`;
     } finally {
-      saveButton.disabled = false;
+      controls.forEach(control => { control.disabled = false; });
     }
   });
 
