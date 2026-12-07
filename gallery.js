@@ -43,6 +43,19 @@
     const cards = items.map(item => {
       const card = document.createElement('article');
       card.className = 'art-card';
+      if (window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        card.addEventListener('pointermove', event => {
+          const bounds = card.getBoundingClientRect();
+          const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+          card.style.setProperty('--tilt-x', `${-vertical * 12}deg`);
+          card.style.setProperty('--tilt-y', `${horizontal * 12}deg`);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.removeProperty('--tilt-x');
+          card.style.removeProperty('--tilt-y');
+        });
+      }
       card.dataset.category = item.category;
       const button = document.createElement('button');
       button.className = 'art-preview';
