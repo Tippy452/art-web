@@ -49,11 +49,11 @@
           const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
           const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
           card.style.setProperty('--tilt-x', `${-vertical * 12}deg`);
-          card.style.setProperty('--tilt-y', `${horizontal * 12}deg`);
+          card.style.setProperty('--tilt-y', `${horizontal * 12}deg`); card.style.setProperty('--pointer-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`); card.style.setProperty('--pointer-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
         });
         card.addEventListener('pointerleave', () => {
           card.style.removeProperty('--tilt-x');
-          card.style.removeProperty('--tilt-y');
+          card.style.removeProperty('--tilt-y'); card.style.removeProperty('--pointer-x'); card.style.removeProperty('--pointer-y');
         });
       }
       card.dataset.category = item.category;
