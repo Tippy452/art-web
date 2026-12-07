@@ -101,27 +101,43 @@
     .stat:last-child { border:0; } .stat b { font-family:Georgia,serif;font-size:28px; } .stat span { color:#7a8da0;font-size:13px; }
    
     html { scroll-behavior: smooth; }
-    body { background: #fffafd; }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 10%, #e8f4ff 0, transparent 30%),
+        radial-gradient(ellipse at 92% 20%, #ffe8f0 0, transparent 28%),
+        #fffafd;
+    }
     .order-btn, .primary { display: inline-block; text-decoration: none; }
     .order-btn { background: #ef9eb9; }
     .gallery { padding: 70px 0; }
     .owner-bar { display: flex; justify-content: flex-end; padding-top: 20px; }
-    .section-heading { text-align: center; max-width: 600px; margin: 0 auto 30px; }
+    .section-heading {
+      position: relative; text-align: center; max-width: 720px; margin: 0 auto 30px;
+      padding: 38px 40px; border: 1px solid #fff; border-radius: 30px;
+      background: linear-gradient(135deg, #eaf5ff, #fff4f8 65%, #fff8e9);
+      box-shadow: 0 15px 40px rgba(151, 110, 142, .09);
+    }
+    .heading-spark {
+      position: absolute; color: #e794b5; font-size: 24px; pointer-events: none;
+      animation: sparkle 4s ease-in-out infinite alternate;
+    }
+    .heading-spark.first { left: 25px; top: 24px; }
+    .heading-spark.second { right: 28px; bottom: 24px; animation-delay: -2s; color: #78aee8; }
     .section-heading h2 { font: bold clamp(36px, 5vw, 52px) Georgia, serif; margin: 12px 0; }
     .section-heading p, .about p, .gallery-note { color: #78889a; line-height: 1.7; }
     .gallery-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-bottom: 28px; }
-    .filter { border: 1px solid #f3d9e3; background: white; color: var(--ink); border-radius: 999px; padding: 11px 17px; font-weight: 700; cursor: pointer; }
-    .filter[aria-pressed="true"] { background: #ffe4ed; border-color: #ef9eb9; }
+    .filter { border: 1px solid #f3d9e3; background: white; color: var(--ink); border-radius: 999px; padding: 11px 17px; font-weight: 700; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+    .filter[aria-pressed="true"] { background: #ffe4ed; border-color: #ef9eb9; box-shadow: 0 4px 12px rgba(239, 158, 185, .2); }
     .upload { background: var(--ink); color: white; border: 0; border-radius: 999px; padding: 12px 19px; font-weight: 800; cursor: pointer; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .art-card { border: 1px solid #f7e5ed; border-radius: 24px; background: white; overflow: hidden; box-shadow: 0 10px 30px rgba(151, 110, 142, .08); }
+    .art-card { border: 1px solid #f7e5ed; border-radius: 24px; background: white; overflow: hidden; box-shadow: 0 10px 30px rgba(151, 110, 142, .08); transition: transform .25s ease, box-shadow .25s ease; }
     .art-preview { width: 100%; aspect-ratio: 1 / 1; padding: 10px; border: 0; background: #faf7f9; cursor: pointer; display: grid; place-items: center; overflow: hidden; }
-    .art-preview img { width: 100%; height: 100%; object-fit: contain; }
+    .art-preview img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
     .card-copy { padding: 18px 20px; }
     .card-copy h3 { margin: 0 0 5px; font: bold 20px Georgia, serif; }
     .card-copy p { margin: 0; color: #9a8f9a; font-size: 13px; }
     .gallery-note { text-align: center; font-size: 13px; }
-    .about { text-align: center; background: #fff0f5; border-radius: 30px; padding: 45px 24px; margin-bottom: 60px; }
+    .about { text-align: center; background: linear-gradient(135deg, #fff0f5, #eaf5ff); border-radius: 30px; padding: 45px 24px; margin-bottom: 60px; }
     .about h2 { font: bold 36px Georgia, serif; margin: 10px 0; }
     .about p { max-width: 520px; margin: 0 auto 20px; }
     dialog { border: 0; border-radius: 24px; padding: 18px; max-width: min(90vw, 600px); color: var(--ink); }
@@ -136,6 +152,20 @@
     .owner-dialog .dialog-close { margin: 0 0 12px auto; }
     .owner-status { line-height: 1.5; }
     button:focus-visible, a:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 3px; }
+    @keyframes sparkle {
+      from { transform: translateY(0) scale(.9); opacity: .65; }
+      to { transform: translateY(-7px) scale(1.1); opacity: 1; }
+    }
+    @media (hover: hover) {
+      .filter:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(151, 110, 142, .14); }
+      .art-card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(151, 110, 142, .18); }
+      .art-card:hover .art-preview img { transform: scale(1.035); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .heading-spark { animation: none; }
+      .filter, .art-card, .art-preview img { transition: none; }
+    }
     @media (max-width: 800px) {
       .shell { padding:0 18px; } .nav-links a { display:none; }
       .hero { grid-template-columns:1fr; } .hero-copy { padding:42px 28px 20px; }
@@ -157,6 +187,8 @@
     <main>
       <section class="gallery" id="work">
         <div class="section-heading">
+          <span class="heading-spark first" aria-hidden="true">✦</span>
+          <span class="heading-spark second" aria-hidden="true">✧</span>
           <div class="eyebrow">A LITTLE WORLD OF ART ✦</div>
           <h2>A Gallery by Ṣ̌aŧuřn</h2>
           <p>Explore original characters, spooky art, animals, tattoo designs, and sketches.</p>
