@@ -32,6 +32,7 @@
 
   function applyFilter(filter) {
     activeFilter = filter;
+    document.body.dataset.theme = filter;
     filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
     grid.querySelectorAll('.art-card').forEach(card => {
       card.hidden = filter !== 'all' && card.dataset.category !== filter;

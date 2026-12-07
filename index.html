@@ -16,7 +16,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Trebuchet MS", "Arial Rounded MT Bold", sans-serif;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
       color: var(--ink);
       background: #fff;
     }
@@ -102,11 +102,47 @@
    
     html { scroll-behavior: smooth; }
     body {
+      --canvas: #fffafd; --glow-one: #e8f4ff; --glow-two: #ffe8f0;
+      --panel-one: #eaf5ff; --panel-two: #fff4f8; --panel-three: #fff8e9;
+      --accent: #a74470; --accent-soft: #ffe4ed; --accent-border: #ef9eb9;
+      --preview-bg: #faf7f9; --note-color: #596a7c;
       background:
-        radial-gradient(ellipse at 8% 10%, #e8f4ff 0, transparent 30%),
-        radial-gradient(ellipse at 92% 20%, #ffe8f0 0, transparent 28%),
-        #fffafd;
+        radial-gradient(ellipse at 8% 10%, var(--glow-one) 0, transparent 30%),
+        radial-gradient(ellipse at 92% 20%, var(--glow-two) 0, transparent 28%),
+        var(--canvas);
     }
+    body[data-theme="characters"] {
+      --canvas: #fff8fc; --glow-one: #f0e5ff; --glow-two: #ffdce9;
+      --panel-one: #f2e7ff; --panel-two: #fff1f7; --panel-three: #ffe4f0;
+      --accent: #913e7b; --accent-soft: #f8dff0; --accent-border: #d78cbb; --preview-bg: #fbf2fa;
+    }
+    body[data-theme="horror"] {
+      --canvas: #252432; --glow-one: #4a3e59; --glow-two: #49333f;
+      --panel-one: #dbd3e2; --panel-two: #e9dfe5; --panel-three: #d4cedc;
+      --accent: #713e5b; --accent-soft: #e9d6e3; --accent-border: #ac7c97;
+      --preview-bg: #eee8f0; --note-color: #f2eaf3;
+    }
+    body[data-theme="animals"] {
+      --canvas: #f8fcf5; --glow-one: #dcefdc; --glow-two: #f5ebcf;
+      --panel-one: #e0f2df; --panel-two: #f2f7e9; --panel-three: #f9edd4;
+      --accent: #356a49; --accent-soft: #e2f0df; --accent-border: #8db99a; --preview-bg: #f2f8ef;
+    }
+    body[data-theme="tattoos"] {
+      --canvas: #fbf8f2; --glow-one: #ece0d0; --glow-two: #f2ddcc;
+      --panel-one: #ebdfcf; --panel-two: #fbf5eb; --panel-three: #f2dfca;
+      --accent: #79513b; --accent-soft: #efe0d2; --accent-border: #b89379; --preview-bg: #f6f0e8;
+    }
+    body[data-theme="seasonal"] {
+      --canvas: #f9fcff; --glow-one: #dceeff; --glow-two: #ffecd7;
+      --panel-one: #dfedff; --panel-two: #fff7eb; --panel-three: #fce5e2;
+      --accent: #8d4750; --accent-soft: #f8e2df; --accent-border: #cf9696; --preview-bg: #f6f4f4;
+    }
+    body[data-theme="sketchbook"] {
+      --canvas: #fbfaf6; --glow-one: #e8e7e2; --glow-two: #f2e8d7;
+      --panel-one: #eae8e1; --panel-two: #faf7ef; --panel-three: #f1e7d8;
+      --accent: #5e5960; --accent-soft: #e9e6df; --accent-border: #aaa39a; --preview-bg: #f6f4ee;
+    }
+    button, input, select { font-family: inherit; }
     .order-btn, .primary { display: inline-block; text-decoration: none; }
     .order-btn { background: #ef9eb9; }
     .gallery { padding: 70px 0; }
@@ -114,31 +150,33 @@
     .section-heading {
       position: relative; text-align: center; max-width: 720px; margin: 0 auto 30px;
       padding: 38px 40px; border: 1px solid #fff; border-radius: 30px;
-      background: linear-gradient(135deg, #eaf5ff, #fff4f8 65%, #fff8e9);
+      background: linear-gradient(135deg, var(--panel-one), var(--panel-two) 65%, var(--panel-three));
       box-shadow: 0 15px 40px rgba(151, 110, 142, .09);
     }
     .heading-spark {
-      position: absolute; color: #e794b5; font-size: 24px; pointer-events: none;
+      position: absolute; color: var(--accent); font-size: 24px; pointer-events: none;
       animation: sparkle 4s ease-in-out infinite alternate;
     }
     .heading-spark.first { left: 25px; top: 24px; }
-    .heading-spark.second { right: 28px; bottom: 24px; animation-delay: -2s; color: #78aee8; }
-    .section-heading h2 { font: bold clamp(36px, 5vw, 52px) Georgia, serif; margin: 12px 0; }
-    .section-heading p, .about p, .gallery-note { color: #78889a; line-height: 1.7; }
+    .heading-spark.second { right: 28px; bottom: 24px; animation-delay: -2s; }
+    .section-heading .eyebrow { color: var(--accent); }
+    .section-heading h2 { font: bold clamp(36px, 5vw, 52px) "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: -.025em; line-height: 1.1; margin: 12px 0; }
+    .section-heading p, .about p { color: #596a7c; line-height: 1.7; }
+    .gallery-note { color: var(--note-color); line-height: 1.7; }
     .gallery-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-bottom: 28px; }
     .filter { border: 1px solid #f3d9e3; background: white; color: var(--ink); border-radius: 999px; padding: 11px 17px; font-weight: 700; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
-    .filter[aria-pressed="true"] { background: #ffe4ed; border-color: #ef9eb9; box-shadow: 0 4px 12px rgba(239, 158, 185, .2); }
+    .filter[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-border); box-shadow: 0 4px 12px rgba(90, 75, 85, .12); }
     .upload { background: var(--ink); color: white; border: 0; border-radius: 999px; padding: 12px 19px; font-weight: 800; cursor: pointer; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .art-card { border: 1px solid #f7e5ed; border-radius: 24px; background: white; overflow: hidden; box-shadow: 0 10px 30px rgba(151, 110, 142, .08); transition: transform .25s ease, box-shadow .25s ease; }
-    .art-preview { width: 100%; aspect-ratio: 1 / 1; padding: 10px; border: 0; background: #faf7f9; cursor: pointer; display: grid; place-items: center; overflow: hidden; }
+    .art-preview { width: 100%; aspect-ratio: 1 / 1; padding: 10px; border: 0; background: var(--preview-bg); cursor: pointer; display: grid; place-items: center; overflow: hidden; }
     .art-preview img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
     .card-copy { padding: 18px 20px; }
-    .card-copy h3 { margin: 0 0 5px; font: bold 20px Georgia, serif; }
-    .card-copy p { margin: 0; color: #9a8f9a; font-size: 13px; }
+    .card-copy h3 { margin: 0 0 5px; font: bold 20px "Palatino Linotype", "Book Antiqua", Georgia, serif; line-height: 1.2; }
+    .card-copy p { margin: 0; color: #685e68; font-size: 13px; }
     .gallery-note { text-align: center; font-size: 13px; }
-    .about { text-align: center; background: linear-gradient(135deg, #fff0f5, #eaf5ff); border-radius: 30px; padding: 45px 24px; margin-bottom: 60px; }
-    .about h2 { font: bold 36px Georgia, serif; margin: 10px 0; }
+    .about { text-align: center; background: linear-gradient(135deg, var(--panel-two), var(--panel-one)); border-radius: 30px; padding: 45px 24px; margin-bottom: 60px; }
+    .about h2 { font: bold 36px "Palatino Linotype", "Book Antiqua", Georgia, serif; margin: 10px 0; }
     .about p { max-width: 520px; margin: 0 auto 20px; }
     dialog { border: 0; border-radius: 24px; padding: 18px; max-width: min(90vw, 600px); color: var(--ink); }
     dialog::backdrop { background: rgba(38, 56, 77, .7); }
@@ -179,7 +217,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="all">
   <div class="shell">
     <div class="owner-bar">
       <button class="filter" type="button" id="owner-button">Owner login</button>
@@ -282,6 +320,6 @@
     </div>
     <p class="owner-status" id="owner-status" role="status" aria-live="polite"></p>
   </dialog>
-  <script src="gallery.js?v=20261207"></script>
+  <script src="gallery.js?v=20261207-themes"></script>
 </body>
 </html>
