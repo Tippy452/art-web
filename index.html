@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Gallery by Ṣ̌aŧuřn</title>
+  <style>
+    :root {
+      --blue: #78aee8;
+      --blue-deep: #4e86c6;
+      --blue-pale: #eaf5ff;
+      --ink: #26384d;
+      --white: #fff;
+      --pink: #ffb9c8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", sans-serif;
+      color: var(--ink);
+      background: #fff;
+    }
+    .shell { max-width: 1180px; margin: auto; padding: 0 34px; }
+    nav {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 20px; }
+    .brand-mark {
+      width: 38px; height: 38px; border: 3px solid var(--blue);
+      border-radius: 50% 50% 45% 45%; position: relative;
+      background: var(--blue-pale);
+    }
+    .brand-mark:before, .brand-mark:after {
+      content: ""; position: absolute; width: 13px; height: 13px;
+      background: white; border: 2px solid var(--blue); border-radius: 50%;
+      top: 8px;
+    }
+    .brand-mark:before { left: 5px; } .brand-mark:after { right: 5px; }
+    .nav-links { display: flex; gap: 34px; align-items: center; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
+    .nav-links a.active { color: var(--blue-deep); border-bottom: 2px solid var(--blue); padding-bottom: 7px; }
+    .order-btn {
+      border: 0; border-radius: 999px; background: var(--blue); color: white;
+      padding: 13px 20px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 7px 18px rgba(78,134,198,.18);
+    }
+    .hero {
+      min-height: 500px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, #edf7ff 0%, #f8fcff 62%, #e5f2ff 100%);
+      display: grid;
+      grid-template-columns: 48% 52%;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-copy { padding: 58px 20px 58px 68px; position: relative; z-index: 2; }
+    .eyebrow { color: var(--blue-deep); font-size: 13px; font-weight: 900; letter-spacing: 2px; }
+    h1 { font-family: Georgia, serif; font-size: clamp(48px, 6vw, 82px); line-height: .92; margin: 20px 0 24px; letter-spacing: -4px; }
+    h1 span { color: var(--blue); }
+    .hero-copy p { max-width: 430px; line-height: 1.7; color: #61758a; margin: 0 0 28px; }
+    .actions { display: flex; gap: 12px; align-items: center; }
+    .primary { background: var(--ink); color: white; border: 0; border-radius: 999px; padding: 15px 22px; font-weight: 800; cursor: pointer; }
+    .play { width: 48px; height: 48px; border: 1px solid #b7d3ed; border-radius: 50%; background: white; color: var(--blue-deep); cursor: pointer; }
+    .art-stage { height: 500px; position: relative; }
+    .cloud { position: absolute; width: 145px; height: 42px; background: white; border-radius: 40px; opacity: .9; }
+    .cloud:before, .cloud:after { content:""; position:absolute; border-radius:50%; background:white; }
+    .cloud:before { width:65px;height:65px;left:24px;bottom:8px; }
+    .cloud:after { width:48px;height:48px;right:22px;bottom:8px; }
+    .cloud.one { right: 12px; top: 54px; } .cloud.two { left: -20px; bottom: 70px; transform: scale(.7); }
+    .portrait {
+      position: absolute; width: 330px; height: 420px; right: 70px; bottom: -5px;
+      border-radius: 160px 160px 28px 28px;
+      background: #a9cef3;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(92,147,200,.22);
+    }
+    .portrait:before {
+      content:""; position:absolute; width:290px;height:290px;border-radius:50%;
+      background:#f7cda9; left:20px; top:75px;
+    }
+    .portrait:after {
+      content:""; position:absolute; width:330px;height:210px;border-radius:48% 48% 0 0;
+      background:#516f9b; left:0; top:0;
+    }
+    .hair { position:absolute; z-index:3; width:280px;height:255px;left:25px;top:52px;border-radius:46% 46% 38% 38%;background:#5e7da6; }
+    .hair:before { content:"";position:absolute;width:210px;height:110px;left:35px;top:-30px;border-radius:50%;background:#6689b7; }
+    .face { position:absolute; z-index:4; width:190px;height:220px;left:70px;top:105px;border-radius:48% 48% 52% 52%;background:#f8d6b8; }
+    .face:before { content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#26384d;left:52px;top:98px;box-shadow:75px 0 #26384d; }
+    .face:after { content:"";position:absolute;width:26px;height:13px;border-bottom:3px solid #d98f91;border-radius:50%;left:82px;top:150px; }
+    .dress { position:absolute;z-index:3;width:260px;height:190px;left:35px;bottom:-40px;border-radius:130px 130px 20px 20px;background:#dcecff;border:8px solid #fff; }
+    .spark { position:absolute; z-index:5; color:white; font-size:25px; }
+    .spark.s1 { left:40px; top:115px; } .spark.s2 { right:25px; top:165px; font-size:18px; } .spark.s3 { right:75px; bottom:55px; }
+    .flower { position:absolute; z-index:6; width:74px;height:74px;right:24px;bottom:24px;background:white;border-radius:50%;box-shadow:0 8px 20px rgba(78,134,198,.15); }
+    .flower:before { content:"✿";font-size:52px;color:var(--pink);position:absolute;left:11px;top:4px; }
+    .ticker { display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:30px 0 16px; }
+    .stat { display:flex;align-items:center;gap:13px;padding:12px 24px;border-right:1px solid #deebf6; }
+    .stat:last-child { border:0; } .stat b { font-family:Georgia,serif;font-size:28px; } .stat span { color:#7a8da0;font-size:13px; }
+   
+    html { scroll-behavior: smooth; }
+    body { background: #fffafd; }
+    .order-btn, .primary { display: inline-block; text-decoration: none; }
+    .order-btn { background: #ef9eb9; }
+    .gallery { padding: 70px 0; }
+    .section-heading { text-align: center; max-width: 600px; margin: 0 auto 30px; }
+    .section-heading h2 { font: bold clamp(36px, 5vw, 52px) Georgia, serif; margin: 12px 0; }
+    .section-heading p, .about p, .gallery-note { color: #78889a; line-height: 1.7; }
+    .gallery-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .filter { border: 1px solid #f3d9e3; background: white; color: var(--ink); border-radius: 999px; padding: 11px 17px; font-weight: 700; cursor: pointer; }
+    .filter[aria-pressed="true"] { background: #ffe4ed; border-color: #ef9eb9; }
+    .upload { background: var(--ink); color: white; border: 0; border-radius: 999px; padding: 12px 19px; font-weight: 800; cursor: pointer; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .art-card { border: 1px solid #f7e5ed; border-radius: 24px; background: white; overflow: hidden; box-shadow: 0 10px 30px rgba(151, 110, 142, .08); }
+    .art-preview { width: 100%; aspect-ratio: 1 / 1; padding: 10px; border: 0; background: #faf7f9; cursor: pointer; display: grid; place-items: center; overflow: hidden; }
+    .art-preview img { width: 100%; height: 100%; object-fit: contain; }
+    .card-copy { padding: 18px 20px; }
+    .card-copy h3 { margin: 0 0 5px; font: bold 20px Georgia, serif; }
+    .card-copy p { margin: 0; color: #9a8f9a; font-size: 13px; }
+    .gallery-note { text-align: center; font-size: 13px; }
+    .about { text-align: center; background: #fff0f5; border-radius: 30px; padding: 45px 24px; margin-bottom: 60px; }
+    .about h2 { font: bold 36px Georgia, serif; margin: 10px 0; }
+    .about p { max-width: 520px; margin: 0 auto 20px; }
+    dialog { border: 0; border-radius: 24px; padding: 18px; max-width: min(90vw, 600px); color: var(--ink); }
+    dialog::backdrop { background: rgba(38, 56, 77, .7); }
+    .dialog-close { display: block; margin: 0 0 12px auto; border: 0; background: #fff0f5; border-radius: 999px; padding: 9px 15px; cursor: pointer; }
+    .dialog-art { width: min(75vw, 500px); max-height: 70vh; aspect-ratio: 1; display: grid; place-items: center; border-radius: 16px; overflow: hidden; background: #faf7f9; }
+    .dialog-art img { width: 100%; height: 100%; object-fit: contain; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .shell { padding:0 18px; } .nav-links a { display:none; }
+      .hero { grid-template-columns:1fr; } .hero-copy { padding:42px 28px 20px; }
+      h1 { font-size:52px; } .art-stage { height:430px; }
+      .portrait { width:300px; height:390px; right:50%; transform:translateX(50%); }
+      .ticker { grid-template-columns:1fr; } .stat { border-right:0;border-bottom:1px solid #deebf6; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main>
+      <section class="gallery" id="work">
+        <div class="section-heading">
+          <div class="eyebrow">A LITTLE WORLD OF ART ✦</div>
+          <h2>A Gallery by Ṣ̌aŧuřn</h2>
+          <p>Explore original characters, spooky art, animals, tattoo designs, and sketches.</p>
+        </div>
+        <div class="gallery-tools" aria-label="Gallery filters">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All art</button>
+          <button class="filter" type="button" data-filter="characters" aria-pressed="false">Characters</button>
+          <button class="filter" type="button" data-filter="horror" aria-pressed="false">Horror</button>
+          <button class="filter" type="button" data-filter="animals" aria-pressed="false">Animals</button>
+          <button class="filter" type="button" data-filter="tattoos" aria-pressed="false">Tattoo art</button>
+          <button class="filter" type="button" data-filter="seasonal" aria-pressed="false">Seasonal</button>
+          <button class="filter" type="button" data-filter="sketchbook" aria-pressed="false">Sketchbook</button>
+          <button class="filter" type="button" data-filter="uploads" aria-pressed="false">Your uploads</button>
+          <button class="upload" type="button" id="upload-button">＋ Upload art</button>
+          <input id="art-upload" type="file" accept="image/*" multiple hidden />
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+          <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Holiday Gift Portrait"><img src="art/Untitled318_20261105013419.png" alt="Anime-inspired character holding a gift in front of a decorated Christmas tree" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Holiday Gift Portrait</h3><p>Seasonal</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Blue-Haired Daydream"><img src="art/Untitled288_20260929132318.png" alt="Close-up portrait of a blue-haired character" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Blue-Haired Daydream</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview The Grinning Shadow"><img src="art/Untitled287_20260929121656.png" alt="Dark portrait of a character with an eerie, sharp-toothed grin" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>The Grinning Shadow</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Midnight Portrait"><img src="art/Untitled286_20260928081249.png" alt="Black-and-white portrait of a dark-haired character" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Midnight Portrait</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview The Antlered Mask"><img src="art/Untitled278_20260921122705.png" alt="Figure wearing a weathered skull mask with antlers" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>The Antlered Mask</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Autumn in the Leaves"><img src="art/Untitled276_20260921113142.png" alt="Character in a green dress among golden autumn leaves" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Autumn in the Leaves</h3><p>Seasonal</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview Pumpkin-Head at Night"><img src="art/Untitled274_20260921094857.png" alt="Spooky figure wearing a pumpkin mask in a dark field" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Pumpkin-Head at Night</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Pumpkin Patch Portrait"><img src="art/Untitled273_20260913070724.png" alt="Red-haired character surrounded by pumpkins and autumn decorations" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Pumpkin Patch Portrait</h3><p>Seasonal</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Starlit Redhead"><img src="art/Untitled270_20260905183707.png" alt="Red-haired character against a starry background" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Starlit Redhead</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Moonlit Elf"><img src="art/Untitled235_20260719151708.jpg" alt="Purple-haired elf character in a softly lit room" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Moonlit Elf</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Violet-Eyed Elf"><img src="art/Untitled214_20260621225444.jpg" alt="Purple-haired elf portrait with decorative makeup" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Violet-Eyed Elf</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview Stitched Smile"><img src="art/Untitled213_20260621190315.jpg" alt="Dark character portrait with a stitched-looking smile" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Stitched Smile</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="animals"><button class="art-preview" type="button" aria-label="Preview Forest Horses"><img src="art/Untitled205_20260610000443.jpg" alt="Two horses standing in a sunny forest clearing" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Forest Horses</h3><p>Animals</p></div></article>
+          <article class="art-card" data-category="animals"><button class="art-preview" type="button" aria-label="Preview Moonlit Unicorn"><img src="art/Untitled191_20260609225910.jpg" alt="Blue-and-white unicorn beneath a deep blue night sky" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Moonlit Unicorn</h3><p>Animals</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Star-Marked Elf"><img src="art/Untitled172_20260427103938.jpg" alt="Purple-haired elf character with decorative star markings" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Star-Marked Elf</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Sleepy Spring Sprite"><img src="art/Untitled162_20260421055346.jpg" alt="Sleeping fantasy character resting among flowers" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Sleepy Spring Sprite</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="sketchbook"><button class="art-preview" type="button" aria-label="Preview Character Expression Study"><img src="art/Untitled151_20260405232039.jpg" alt="Character design sheet with numbered expressions and facial details" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Character Expression Study</h3><p>Sketchbook</p></div></article>
+          <article class="art-card" data-category="tattoos"><button class="art-preview" type="button" aria-label="Preview Floral Spine Tattoo"><img src="art/Untitled56_20260922091030.jpg" alt="Floral sword tattoo design drawn along a back" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Floral Spine Tattoo</h3><p>Tattoo art</p></div></article>
+          <article class="art-card" data-category="sketchbook"><button class="art-preview" type="button" aria-label="Preview Puppy Doodles"><img src="art/rn_image_picker_lib_temp_0ec3d438-0b9d-4bbc-a0b1-8d4380b871e0.jpg" alt="Hand-drawn pencil sketch of fluffy dogs" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Puppy Doodles</h3><p>Sketchbook · Pencil drawing</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview Forest Nightmare"><img src="art/IMG_2311.png" alt="Green monster with a wide, toothy grin in a shadowy forest" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Forest Nightmare</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Monkey Mischief"><img src="art/image.png" alt="Red-haired character with playful monkey illustrations" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Monkey Mischief</h3><p>Characters</p></div></article>
+        </div>
+        <p class="gallery-note">The gallery uses the original files from the art folder. Square previews show the full image without cropping or modifying the files. Uploads stay in this browser session.</p>
+      </section>
+      <section class="about" id="about">
+        <div class="eyebrow">MEET THE CREATOR ✦</div>
+        <h2>Ṣ̌aŧuřn</h2>
+        <p>Creator of the artwork and illustrations featured in this gallery.</p>
+        <p><strong>Art &amp; creator credit: Ṣ̌aŧuřn</strong></p>
+        <a class="order-btn" id="contact" href="mailto:?subject=Illustration%20inquiry">Start an inquiry ✉</a>
+        <p class="contact-note" id="inquiry-notice" role="status" aria-live="polite" hidden></p>
+      </section>
+    </main>
+  </div>
+  <dialog id="preview-dialog" aria-labelledby="preview-title">
+    <button class="dialog-close" type="button">Close ✕</button>
+    <div class="dialog-art"></div>
+    <h2 id="preview-title"></h2>
+  </dialog>
+  <script>
+    const contactEmail = ''; // Add the recipient email here when you have one.
+    const grid = document.getElementById('gallery-grid');
+    const filters = document.querySelectorAll('.filter');
+    const input = document.getElementById('art-upload');
+    const dialog = document.getElementById('preview-dialog');
+    let activeFilter = 'all';
+
+    function applyFilter(filter) {
+      activeFilter = filter;
+      filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+      grid.querySelectorAll('.art-card').forEach(card => {
+        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+      });
+    }
+
+    filters.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+    document.getElementById('upload-button').addEventListener('click', () => input.click());
+    document.getElementById('contact').addEventListener('click', event => {
+      event.preventDefault();
+      const email = contactEmail.trim();
+      const notice = document.getElementById('inquiry-notice');
+      if (!email) {
+        notice.textContent = 'Add your email address to the contactEmail setting in the page script to enable inquiries.';
+        notice.hidden = false;
+        return;
+      }
+
+      const subject = encodeURIComponent('Illustration inquiry');
+      const body = encodeURIComponent('Hello Ṣ̌aŧuřn,\n\nI would like to ask about an illustration.\n\n');
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    });
+    input.addEventListener('change', () => {
+      for (const file of input.files) {
+        if (!file.type.startsWith('image/')) continue;
+        const card = document.createElement('article');
+        card.className = 'art-card';
+        card.dataset.category = 'uploads';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'art-preview';
+        button.setAttribute('aria-label', `Preview ${file.name}`);
+        const image = document.createElement('img');
+        image.src = URL.createObjectURL(file);
+        image.alt = file.name;
+        button.append(image);
+        const copy = document.createElement('div');
+        copy.className = 'card-copy';
+        const title = document.createElement('h3');
+        title.textContent = file.name;
+        const label = document.createElement('p');
+        label.textContent = 'Your upload';
+        copy.append(title, label);
+        card.append(button, copy);
+        grid.prepend(card);
+      }
+      input.value = '';
+      applyFilter('uploads');
+    });
+    grid.addEventListener('click', event => {
+      const button = event.target.closest('.art-preview');
+      if (!button) return;
+      const art = dialog.querySelector('.dialog-art');
+      art.className = 'dialog-art';
+      art.replaceChildren(...Array.from(button.childNodes, node => node.cloneNode(true)));
+      dialog.querySelector('#preview-title').textContent = button.closest('.art-card').querySelector('h3').textContent;
+      dialog.showModal();
+    });
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  </script>
+</body>
+</html>
