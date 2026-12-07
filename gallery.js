@@ -169,7 +169,7 @@
     altInput.value = item ? item.alt : '';
     categoryInput.value = item ? item.category : 'uploads';
     fileInput.value = '';
-    fileInput.required = !item;
+    fileInput.required = !item; document.getElementById('save-art').textContent = item ? 'Save changes' : 'Add artwork';
   }
 
   select.addEventListener('change', populateEditor);
