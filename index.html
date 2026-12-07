@@ -145,7 +145,7 @@
     .theme-effects { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
     .theme-particle {
       position: absolute; top: -3rem; left: var(--x); color: var(--accent);
-      font-size: var(--size); opacity: .3; animation: drift var(--duration) linear var(--delay) infinite;
+      font-size: calc(var(--size) * 1.15); opacity: .45; animation: drift var(--duration) linear var(--delay) infinite;
     }
     .theme-particle::before { content: "○"; }
     body[data-theme="characters"] .theme-particle::before { content: "✦"; }
@@ -164,6 +164,8 @@
     .theme-particle:nth-child(6) { --x: 71%; --size: 23px; --duration: 24s; --delay: -3s; }
     .theme-particle:nth-child(7) { --x: 84%; --size: 16px; --duration: 18s; --delay: -10s; }
     .theme-particle:nth-child(8) { --x: 95%; --size: 21px; --duration: 22s; --delay: -17s; }
+    .theme-particle:nth-child(9) { --x: 10%; --size: 19px; --duration: 22s; --delay: -9s; }
+    .theme-particle:nth-child(10) { --x: 63%; --size: 20px; --duration: 24s; --delay: -18s; }
     button, input, select { font-family: inherit; }
     .order-btn, .primary { display: inline-block; text-decoration: none; }
     .order-btn { background: #ef9eb9; }
@@ -171,34 +173,38 @@
     .owner-bar { display: flex; justify-content: flex-end; padding-top: 20px; }
     .section-heading {
       position: relative; text-align: center; max-width: 720px; margin: 0 auto 30px;
-      padding: 38px 40px; border: 1px solid #fff; border-radius: 30px;
+      padding: 38px 115px; border: 1px solid #fff; border-radius: 30px;
       background: linear-gradient(135deg, var(--panel-one), var(--panel-two) 65%, var(--panel-three));
       box-shadow: 0 15px 40px rgba(151, 110, 142, .09);
+    }
+    .section-heading::before {
+      content: ""; position: absolute; inset: 9px; border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 23px; pointer-events: none;
     }
     .heading-spark {
       position: absolute; color: var(--accent); font-size: 24px; pointer-events: none;
       animation: sparkle 4s ease-in-out infinite alternate;
     }
     .heading-spark.first { left: 25px; top: 24px; }
-    .heading-spark.second { right: 28px; bottom: 24px; animation-delay: -2s; }
-    .section-heading .eyebrow { color: var(--accent); }
-    .section-heading h2 { font: bold clamp(36px, 5vw, 52px) "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: -.025em; line-height: 1.1; margin: 12px 0; }
+    .heading-spark.second { right: 28px; top: 24px; animation-delay: -2s; }
+    .section-heading .eyebrow { color: var(--accent); letter-spacing: .18em; }
+    .section-heading h2 { font: bold clamp(36px, 5vw, 52px) "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: -.025em; line-height: 1.1; margin: 12px 0; text-wrap: balance; }
     .section-heading p, .about p { color: #596a7c; line-height: 1.7; }
-    .mascot-pals { display: flex; justify-content: center; align-items: end; gap: 8px; margin-top: 12px; }
-    .mascot-pals svg { width: 82px; height: 64px; animation: mascot-bob 3s ease-in-out infinite alternate; }
-    .mascot-pals svg + svg { animation-delay: -1.5s; }
+    .mascot-pals { position: absolute; inset: 0; pointer-events: none; }
+    .mascot-pals svg { position: absolute; left: 18px; bottom: 24px; width: 82px; height: 64px; animation: mascot-bob 3s ease-in-out infinite alternate; }
+    .mascot-pals svg + svg { left: auto; right: 18px; animation-delay: -1.5s; }
     .gallery-note { color: var(--note-color); line-height: 1.7; }
     .gallery-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-bottom: 28px; }
     .filter { border: 1px solid #f3d9e3; background: white; color: var(--ink); border-radius: 999px; padding: 11px 17px; font-weight: 700; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
     .filter[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-border); box-shadow: 0 4px 12px rgba(90, 75, 85, .12); }
     .upload { background: var(--ink); color: white; border: 0; border-radius: 999px; padding: 12px 19px; font-weight: 800; cursor: pointer; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .art-card { border: 1px solid #f7e5ed; border-radius: 24px; background: white; overflow: hidden; box-shadow: 0 10px 30px rgba(151, 110, 142, .08); transition: transform .25s ease, box-shadow .25s ease; }
-    .art-preview { width: 100%; aspect-ratio: 1 / 1; padding: 10px; border: 0; background: var(--preview-bg); cursor: pointer; display: grid; place-items: center; overflow: hidden; }
+    .art-card { border: 1px solid #f1e2e8; border-radius: 24px; background: white; overflow: hidden; box-shadow: 0 10px 30px rgba(151, 110, 142, .1); transition: transform .25s ease, box-shadow .25s ease; }
+    .art-preview { width: 100%; aspect-ratio: 1 / 1; padding: 12px; border: 0; background: radial-gradient(circle at 20% 10%, #fff, transparent 55%), var(--preview-bg); cursor: pointer; display: grid; place-items: center; overflow: hidden; }
     .art-preview img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
     .card-copy { padding: 18px 20px; }
     .card-copy h3 { margin: 0 0 5px; font: bold 20px "Palatino Linotype", "Book Antiqua", Georgia, serif; line-height: 1.2; }
-    .card-copy p { margin: 0; color: #685e68; font-size: 13px; }
+    .card-copy p { margin: 0; color: #685e68; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
     .gallery-note { text-align: center; font-size: 13px; }
     .about { text-align: center; background: linear-gradient(135deg, var(--panel-two), var(--panel-one)); border-radius: 30px; padding: 45px 24px; margin-bottom: 60px; }
     .about h2 { font: bold 36px "Palatino Linotype", "Book Antiqua", Georgia, serif; margin: 10px 0; }
@@ -232,11 +238,18 @@
       .art-card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(151, 110, 142, .18); }
       .art-card:hover .art-preview img { transform: scale(1.035); }
     }
+    @media (hover: hover) and (pointer: fine) {
+      body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 2v22l6-6 4 9 4-2-4-9h9z' fill='%23fff' stroke='%23527b91' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='7' r='4' fill='%23e3f5ff' stroke='%2378aee8' stroke-width='1.5'/%3E%3C/svg%3E") 3 2, auto; }
+      button:not(:disabled), a { cursor: pointer; }
+      input, textarea { cursor: text; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .heading-spark { animation: none; }
       .mascot-pals svg { animation: none; }
-      .theme-effects { display: none; }
+      .theme-particle { animation: none; top: 18%; }
+      .theme-particle:nth-child(3n + 2) { top: 48%; }
+      .theme-particle:nth-child(3n) { top: 78%; }
       .filter, .art-card, .art-preview img { transition: none; }
     }
     @media (max-width: 800px) {
@@ -247,6 +260,10 @@
       .ticker { grid-template-columns:1fr; } .stat { border-right:0;border-bottom:1px solid #deebf6; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (max-width: 640px) {
+      .section-heading { padding: 38px 25px 85px; }
+      .mascot-pals svg { bottom: 16px; }
+    }
     @media (max-width: 480px) {
       .gallery-grid { grid-template-columns: 1fr; }
     }
@@ -254,6 +271,7 @@
 </head>
 <body data-theme="all">
   <div class="theme-effects" aria-hidden="true">
+    <span class="theme-particle"></span><span class="theme-particle"></span>
     <span class="theme-particle"></span><span class="theme-particle"></span>
     <span class="theme-particle"></span><span class="theme-particle"></span>
     <span class="theme-particle"></span><span class="theme-particle"></span>
@@ -299,11 +317,11 @@
         <div class="gallery-tools" aria-label="Gallery filters">
           <button class="filter" type="button" data-filter="all" aria-pressed="true">All art</button>
           <button class="filter" type="button" data-filter="characters" aria-pressed="false">Characters</button>
-          <button class="filter" type="button" data-filter="horror" aria-pressed="false">Horror</button>
           <button class="filter" type="button" data-filter="animals" aria-pressed="false">Animals</button>
           <button class="filter" type="button" data-filter="tattoos" aria-pressed="false">Tattoo art</button>
           <button class="filter" type="button" data-filter="seasonal" aria-pressed="false">Seasonal</button>
           <button class="filter" type="button" data-filter="sketchbook" aria-pressed="false">Sketchbook</button>
+          <button class="filter" type="button" data-filter="horror" aria-pressed="false">Horror</button>
         </div>
         <div class="gallery-grid" id="gallery-grid">
           <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Holiday Gift Portrait"><img src="thumbnails/Untitled318_20261105013419.png.jpg?v=20261207" data-original="art/Untitled318_20261105013419.png" alt="Anime-inspired character holding a gift in front of a decorated Christmas tree" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Holiday Gift Portrait</h3><p>Seasonal</p></div></article>
