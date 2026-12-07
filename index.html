@@ -188,7 +188,7 @@
     .heading-spark.first { left: 25px; top: 24px; }
     .heading-spark.second { right: 28px; top: 24px; animation-delay: -2s; }
     .section-heading .eyebrow { color: var(--accent); letter-spacing: .18em; }
-    .section-heading h2 { font: bold clamp(36px, 5vw, 52px) "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: -.025em; line-height: 1.1; margin: 12px 0; text-wrap: balance; }
+    .section-heading h2 { font: 700 clamp(36px, 5vw, 52px)/1.08 "Segoe UI", "Trebuchet MS", sans-serif; letter-spacing: -.04em; margin: 12px 0; text-wrap: balance; }
     .section-heading p, .about p { color: #596a7c; line-height: 1.7; }
     .mascot-pals { position: absolute; inset: 0; pointer-events: none; }
     .mascot-pals svg { position: absolute; left: 18px; bottom: 24px; width: 82px; height: 64px; animation: mascot-bob 3s ease-in-out infinite alternate; }
@@ -199,15 +199,15 @@
     .filter[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-border); box-shadow: 0 4px 12px rgba(90, 75, 85, .12); }
     .upload { background: var(--ink); color: white; border: 0; border-radius: 999px; padding: 12px 19px; font-weight: 800; cursor: pointer; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .art-card { border: 1px solid #f1e2e8; border-radius: 24px; background: white; overflow: hidden; box-shadow: 0 10px 30px rgba(151, 110, 142, .1); transition: transform .25s ease, box-shadow .25s ease; }
+    .art-card { border: 1px solid rgba(255, 255, 255, .9); border-radius: 22px; background: rgba(255, 255, 255, .94); overflow: hidden; box-shadow: 0 10px 28px rgba(56, 38, 63, .1); transition: transform .1s ease-out, box-shadow .25s ease; transform-style: preserve-3d; }
     .art-preview { width: 100%; aspect-ratio: 1 / 1; padding: 12px; border: 0; background: radial-gradient(circle at 20% 10%, #fff, transparent 55%), var(--preview-bg); cursor: pointer; display: grid; place-items: center; overflow: hidden; }
     .art-preview img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
-    .card-copy { padding: 18px 20px; }
-    .card-copy h3 { margin: 0 0 5px; font: bold 20px "Palatino Linotype", "Book Antiqua", Georgia, serif; line-height: 1.2; }
-    .card-copy p { margin: 0; color: #685e68; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .card-copy { display: grid; justify-items: start; gap: 10px; padding: 18px 20px 20px; }
+    .card-copy h3 { margin: 0; color: #2d2433; font: 700 18px/1.3 "Segoe UI", "Trebuchet MS", sans-serif; letter-spacing: -.025em; }
+    .card-copy p { width: fit-content; margin: 0; padding: 5px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .gallery-note { text-align: center; font-size: 13px; }
     .about { text-align: center; background: linear-gradient(135deg, var(--panel-two), var(--panel-one)); border-radius: 30px; padding: 45px 24px; margin-bottom: 60px; }
-    .about h2 { font: bold 36px "Palatino Linotype", "Book Antiqua", Georgia, serif; margin: 10px 0; }
+    .about h2 { font: 700 36px/1.1 "Segoe UI", "Trebuchet MS", sans-serif; letter-spacing: -.035em; margin: 10px 0; }
     .about p { max-width: 520px; margin: 0 auto 20px; }
     dialog { border: 0; border-radius: 24px; padding: 18px; max-width: min(90vw, 600px); color: var(--ink); }
     dialog::backdrop { background: rgba(38, 56, 77, .7); }
@@ -235,7 +235,7 @@
     }
     @media (hover: hover) {
       .filter:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(151, 110, 142, .14); }
-      .art-card:hover, .art-card:focus-within { transform: perspective(1000px) rotateX(3deg) rotateY(-4deg) translateY(-5px); box-shadow: 0 24px 45px rgba(151, 110, 142, .22); }
+      .art-card:hover, .art-card:focus-within { transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-8px) translateZ(28px) scale(1.025); box-shadow: 0 28px 55px rgba(56, 38, 63, .22); }
       .art-card:hover .art-preview img, .art-card:focus-within .art-preview img { transform: scale(1.05); }
     }
     @media (hover: hover) and (pointer: fine) {
@@ -377,9 +377,9 @@
       </form>
     </div>
     <div id="owner-editor" hidden>
-      <p>Changes are saved to GitHub. The public website updates after GitHub Pages finishes rebuilding.</p>
+      <p>Select existing artwork to update its title, description, category, or image. Leave the image field blank to keep the current image. Changes save to GitHub and appear after Pages rebuilds.</p>
       <form id="art-form">
-        <label for="art-select">Artwork</label>
+        <label for="art-select">Choose artwork to edit or add</label>
         <select id="art-select"><option value="new">Add new artwork</option></select>
         <label for="art-title">Title</label>
         <input id="art-title" required maxlength="200" />
@@ -395,7 +395,7 @@
           <option value="seasonal">Seasonal</option>
           <option value="sketchbook">Sketchbook</option>
         </select>
-        <label for="art-file">Image (required for new artwork; optional when editing)</label>
+        <label for="art-file">Image file (required for new artwork; optional to replace an existing image)</label>
         <input id="art-file" type="file" accept="image/jpeg,image/png,image/webp" />
         <button class="upload" id="save-art" type="submit">Save artwork</button>
         <button class="filter" id="owner-signout" type="button">Sign out</button>
