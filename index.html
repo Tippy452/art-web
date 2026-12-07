@@ -105,6 +105,7 @@
     .order-btn, .primary { display: inline-block; text-decoration: none; }
     .order-btn { background: #ef9eb9; }
     .gallery { padding: 70px 0; }
+    .owner-bar { display: flex; justify-content: flex-end; padding-top: 20px; }
     .section-heading { text-align: center; max-width: 600px; margin: 0 auto 30px; }
     .section-heading h2 { font: bold clamp(36px, 5vw, 52px) Georgia, serif; margin: 12px 0; }
     .section-heading p, .about p, .gallery-note { color: #78889a; line-height: 1.7; }
@@ -128,6 +129,12 @@
     .dialog-close { display: block; margin: 0 0 12px auto; border: 0; background: #fff0f5; border-radius: 999px; padding: 9px 15px; cursor: pointer; }
     .dialog-art { width: min(75vw, 500px); max-height: 70vh; aspect-ratio: 1; display: grid; place-items: center; border-radius: 16px; overflow: hidden; background: #faf7f9; }
     .dialog-art img { width: 100%; height: 100%; object-fit: contain; }
+    .owner-dialog { width: min(90vw, 560px); max-height: 85vh; overflow-y: auto; }
+    .owner-dialog label { display: block; font-weight: 700; margin: 14px 0 5px; }
+    .owner-dialog input, .owner-dialog select { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #d5c7d0; border-radius: 8px; }
+    .owner-dialog button { margin: 10px 6px 0 0; }
+    .owner-dialog .dialog-close { margin: 0 0 12px auto; }
+    .owner-status { line-height: 1.5; }
     button:focus-visible, a:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 3px; }
     @media (max-width: 800px) {
       .shell { padding:0 18px; } .nav-links a { display:none; }
@@ -144,6 +151,9 @@
 </head>
 <body>
   <div class="shell">
+    <div class="owner-bar">
+      <button class="filter" type="button" id="owner-button">Owner login</button>
+    </div>
     <main>
       <section class="gallery" id="work">
         <div class="section-heading">
@@ -161,32 +171,32 @@
           <button class="filter" type="button" data-filter="sketchbook" aria-pressed="false">Sketchbook</button>
           <button class="filter" type="button" data-filter="uploads" aria-pressed="false">Your uploads</button>
           <button class="upload" type="button" id="upload-button">＋ Upload art</button>
-          <input id="art-upload" type="file" accept="image/*" multiple hidden />
         </div>
         <div class="gallery-grid" id="gallery-grid">
-          <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Holiday Gift Portrait"><img src="art/Untitled318_20261105013419.png" alt="Anime-inspired character holding a gift in front of a decorated Christmas tree" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Holiday Gift Portrait</h3><p>Seasonal</p></div></article>
-          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Blue-Haired Daydream"><img src="art/Untitled288_20260929132318.png" alt="Close-up portrait of a blue-haired character" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Blue-Haired Daydream</h3><p>Characters</p></div></article>
-          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview The Grinning Shadow"><img src="art/Untitled287_20260929121656.png" alt="Dark portrait of a character with an eerie, sharp-toothed grin" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>The Grinning Shadow</h3><p>Horror</p></div></article>
-          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Midnight Portrait"><img src="art/Untitled286_20260928081249.png" alt="Black-and-white portrait of a dark-haired character" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Midnight Portrait</h3><p>Characters</p></div></article>
-          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview The Antlered Mask"><img src="art/Untitled278_20260921122705.png" alt="Figure wearing a weathered skull mask with antlers" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>The Antlered Mask</h3><p>Horror</p></div></article>
-          <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Autumn in the Leaves"><img src="art/Untitled276_20260921113142.png" alt="Character in a green dress among golden autumn leaves" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Autumn in the Leaves</h3><p>Seasonal</p></div></article>
-          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview Pumpkin-Head at Night"><img src="art/Untitled274_20260921094857.png" alt="Spooky figure wearing a pumpkin mask in a dark field" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Pumpkin-Head at Night</h3><p>Horror</p></div></article>
-          <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Pumpkin Patch Portrait"><img src="art/Untitled273_20260913070724.png" alt="Red-haired character surrounded by pumpkins and autumn decorations" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Pumpkin Patch Portrait</h3><p>Seasonal</p></div></article>
-          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Starlit Redhead"><img src="art/Untitled270_20260905183707.png" alt="Red-haired character against a starry background" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Starlit Redhead</h3><p>Characters</p></div></article>
-          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Moonlit Elf"><img src="art/Untitled235_20260719151708.jpg" alt="Purple-haired elf character in a softly lit room" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Moonlit Elf</h3><p>Characters</p></div></article>
-          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Violet-Eyed Elf"><img src="art/Untitled214_20260621225444.jpg" alt="Purple-haired elf portrait with decorative makeup" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Violet-Eyed Elf</h3><p>Characters</p></div></article>
-          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview Stitched Smile"><img src="art/Untitled213_20260621190315.jpg" alt="Dark character portrait with a stitched-looking smile" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Stitched Smile</h3><p>Horror</p></div></article>
-          <article class="art-card" data-category="animals"><button class="art-preview" type="button" aria-label="Preview Forest Horses"><img src="art/Untitled205_20260610000443.jpg" alt="Two horses standing in a sunny forest clearing" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Forest Horses</h3><p>Animals</p></div></article>
-          <article class="art-card" data-category="animals"><button class="art-preview" type="button" aria-label="Preview Moonlit Unicorn"><img src="art/Untitled191_20260609225910.jpg" alt="Blue-and-white unicorn beneath a deep blue night sky" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Moonlit Unicorn</h3><p>Animals</p></div></article>
-          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Star-Marked Elf"><img src="art/Untitled172_20260427103938.jpg" alt="Purple-haired elf character with decorative star markings" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Star-Marked Elf</h3><p>Characters</p></div></article>
-          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Sleepy Spring Sprite"><img src="art/Untitled162_20260421055346.jpg" alt="Sleeping fantasy character resting among flowers" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Sleepy Spring Sprite</h3><p>Characters</p></div></article>
-          <article class="art-card" data-category="sketchbook"><button class="art-preview" type="button" aria-label="Preview Character Expression Study"><img src="art/Untitled151_20260405232039.jpg" alt="Character design sheet with numbered expressions and facial details" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Character Expression Study</h3><p>Sketchbook</p></div></article>
-          <article class="art-card" data-category="tattoos"><button class="art-preview" type="button" aria-label="Preview Floral Spine Tattoo"><img src="art/Untitled56_20260922091030.jpg" alt="Floral sword tattoo design drawn along a back" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Floral Spine Tattoo</h3><p>Tattoo art</p></div></article>
-          <article class="art-card" data-category="sketchbook"><button class="art-preview" type="button" aria-label="Preview Puppy Doodles"><img src="art/rn_image_picker_lib_temp_0ec3d438-0b9d-4bbc-a0b1-8d4380b871e0.jpg" alt="Hand-drawn pencil sketch of fluffy dogs" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Puppy Doodles</h3><p>Sketchbook · Pencil drawing</p></div></article>
-          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview Forest Nightmare"><img src="art/IMG_2311.png" alt="Green monster with a wide, toothy grin in a shadowy forest" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Forest Nightmare</h3><p>Horror</p></div></article>
-          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Monkey Mischief"><img src="art/image.png" alt="Red-haired character with playful monkey illustrations" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Monkey Mischief</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Holiday Gift Portrait"><img src="thumbnails/Untitled318_20261105013419.png.jpg" data-original="art/Untitled318_20261105013419.png" alt="Anime-inspired character holding a gift in front of a decorated Christmas tree" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Holiday Gift Portrait</h3><p>Seasonal</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Blue-Haired Daydream"><img src="thumbnails/Untitled288_20260929132318.png.jpg" data-original="art/Untitled288_20260929132318.png" alt="Close-up portrait of a blue-haired character" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Blue-Haired Daydream</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview The Grinning Shadow"><img src="thumbnails/Untitled287_20260929121656.png.jpg" data-original="art/Untitled287_20260929121656.png" alt="Dark portrait of a character with an eerie, sharp-toothed grin" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>The Grinning Shadow</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Midnight Portrait"><img src="thumbnails/Untitled286_20260928081249.png.jpg" data-original="art/Untitled286_20260928081249.png" alt="Black-and-white portrait of a dark-haired character" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Midnight Portrait</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview The Antlered Mask"><img src="thumbnails/Untitled278_20260921122705.png.jpg" data-original="art/Untitled278_20260921122705.png" alt="Figure wearing a weathered skull mask with antlers" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>The Antlered Mask</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Autumn in the Leaves"><img src="thumbnails/Untitled276_20260921113142.png.jpg" data-original="art/Untitled276_20260921113142.png" alt="Character in a green dress among golden autumn leaves" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Autumn in the Leaves</h3><p>Seasonal</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview Pumpkin-Head at Night"><img src="thumbnails/Untitled274_20260921094857.png.jpg" data-original="art/Untitled274_20260921094857.png" alt="Spooky figure wearing a pumpkin mask in a dark field" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Pumpkin-Head at Night</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Pumpkin Patch Portrait"><img src="thumbnails/Untitled273_20260913070724.png.jpg" data-original="art/Untitled273_20260913070724.png" alt="Red-haired character surrounded by pumpkins and autumn decorations" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Pumpkin Patch Portrait</h3><p>Seasonal</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Starlit Redhead"><img src="thumbnails/Untitled270_20260905183707.png.jpg" data-original="art/Untitled270_20260905183707.png" alt="Red-haired character against a starry background" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Starlit Redhead</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Moonlit Elf"><img src="thumbnails/Untitled235_20260719151708.jpg.jpg" data-original="art/Untitled235_20260719151708.jpg" alt="Purple-haired elf character in a softly lit room" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Moonlit Elf</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Violet-Eyed Elf"><img src="thumbnails/Untitled214_20260621225444.jpg.jpg" data-original="art/Untitled214_20260621225444.jpg" alt="Purple-haired elf portrait with decorative makeup" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Violet-Eyed Elf</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview Stitched Smile"><img src="thumbnails/Untitled213_20260621190315.jpg.jpg" data-original="art/Untitled213_20260621190315.jpg" alt="Dark character portrait with a stitched-looking smile" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Stitched Smile</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="animals"><button class="art-preview" type="button" aria-label="Preview Forest Horses"><img src="thumbnails/Untitled205_20260610000443.jpg.jpg" data-original="art/Untitled205_20260610000443.jpg" alt="Two horses standing in a sunny forest clearing" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Forest Horses</h3><p>Animals</p></div></article>
+          <article class="art-card" data-category="animals"><button class="art-preview" type="button" aria-label="Preview Moonlit Unicorn"><img src="thumbnails/Untitled191_20260609225910.jpg.jpg" data-original="art/Untitled191_20260609225910.jpg" alt="Blue-and-white unicorn beneath a deep blue night sky" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Moonlit Unicorn</h3><p>Animals</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Star-Marked Elf"><img src="thumbnails/Untitled172_20260427103938.jpg.jpg" data-original="art/Untitled172_20260427103938.jpg" alt="Purple-haired elf character with decorative star markings" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Star-Marked Elf</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Sleepy Spring Sprite"><img src="thumbnails/Untitled162_20260421055346.jpg.jpg" data-original="art/Untitled162_20260421055346.jpg" alt="Sleeping fantasy character resting among flowers" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Sleepy Spring Sprite</h3><p>Characters</p></div></article>
+          <article class="art-card" data-category="sketchbook"><button class="art-preview" type="button" aria-label="Preview Character Expression Study"><img src="thumbnails/Untitled151_20260405232039.jpg.jpg" data-original="art/Untitled151_20260405232039.jpg" alt="Character design sheet with numbered expressions and facial details" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Character Expression Study</h3><p>Sketchbook</p></div></article>
+          <article class="art-card" data-category="tattoos"><button class="art-preview" type="button" aria-label="Preview Floral Spine Tattoo"><img src="thumbnails/Untitled56_20260922091030.jpg.jpg" data-original="art/Untitled56_20260922091030.jpg" alt="Floral sword tattoo design drawn along a back" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Floral Spine Tattoo</h3><p>Tattoo art</p></div></article>
+          <article class="art-card" data-category="sketchbook"><button class="art-preview" type="button" aria-label="Preview Puppy Doodles"><img src="thumbnails/rn_image_picker_lib_temp_0ec3d438-0b9d-4bbc-a0b1-8d4380b871e0.jpg.jpg" data-original="art/rn_image_picker_lib_temp_0ec3d438-0b9d-4bbc-a0b1-8d4380b871e0.jpg" alt="Hand-drawn pencil sketch of fluffy dogs" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Puppy Doodles</h3><p>Sketchbook · Pencil drawing</p></div></article>
+          <article class="art-card" data-category="horror"><button class="art-preview" type="button" aria-label="Preview Forest Nightmare"><img src="thumbnails/IMG_2311.png.jpg" data-original="art/IMG_2311.png" alt="Green monster with a wide, toothy grin in a shadowy forest" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Forest Nightmare</h3><p>Horror</p></div></article>
+          <article class="art-card" data-category="characters"><button class="art-preview" type="button" aria-label="Preview Monkey Mischief"><img src="thumbnails/image.png.jpg" data-original="art/image.png" alt="Red-haired character with playful monkey illustrations" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Monkey Mischief</h3><p>Characters</p></div></article>
         </div>
-        <p class="gallery-note">The gallery uses the original files from the art folder. Square previews show the full image without cropping or modifying the files. Uploads stay in this browser session.</p>
+        <p class="gallery-note">Small previews help the gallery load faster. Open an image to see the original artwork.</p>
+        <p class="gallery-note" id="gallery-status" role="status"></p>
       </section>
       <section class="about" id="about">
         <div class="eyebrow">MEET THE CREATOR ✦</div>
@@ -203,75 +213,45 @@
     <div class="dialog-art"></div>
     <h2 id="preview-title"></h2>
   </dialog>
-  <script>
-    const contactEmail = ''; // Add the recipient email here when you have one.
-    const grid = document.getElementById('gallery-grid');
-    const filters = document.querySelectorAll('.filter');
-    const input = document.getElementById('art-upload');
-    const dialog = document.getElementById('preview-dialog');
-    let activeFilter = 'all';
-
-    function applyFilter(filter) {
-      activeFilter = filter;
-      filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
-      grid.querySelectorAll('.art-card').forEach(card => {
-        card.hidden = filter !== 'all' && card.dataset.category !== filter;
-      });
-    }
-
-    filters.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
-    document.getElementById('upload-button').addEventListener('click', () => input.click());
-    document.getElementById('contact').addEventListener('click', event => {
-      event.preventDefault();
-      const email = contactEmail.trim();
-      const notice = document.getElementById('inquiry-notice');
-      if (!email) {
-        notice.textContent = 'Add your email address to the contactEmail setting in the page script to enable inquiries.';
-        notice.hidden = false;
-        return;
-      }
-
-      const subject = encodeURIComponent('Illustration inquiry');
-      const body = encodeURIComponent('Hello Ṣ̌aŧuřn,\n\nI would like to ask about an illustration.\n\n');
-      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-    });
-    input.addEventListener('change', () => {
-      for (const file of input.files) {
-        if (!file.type.startsWith('image/')) continue;
-        const card = document.createElement('article');
-        card.className = 'art-card';
-        card.dataset.category = 'uploads';
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'art-preview';
-        button.setAttribute('aria-label', `Preview ${file.name}`);
-        const image = document.createElement('img');
-        image.src = URL.createObjectURL(file);
-        image.alt = file.name;
-        button.append(image);
-        const copy = document.createElement('div');
-        copy.className = 'card-copy';
-        const title = document.createElement('h3');
-        title.textContent = file.name;
-        const label = document.createElement('p');
-        label.textContent = 'Your upload';
-        copy.append(title, label);
-        card.append(button, copy);
-        grid.prepend(card);
-      }
-      input.value = '';
-      applyFilter('uploads');
-    });
-    grid.addEventListener('click', event => {
-      const button = event.target.closest('.art-preview');
-      if (!button) return;
-      const art = dialog.querySelector('.dialog-art');
-      art.className = 'dialog-art';
-      art.replaceChildren(...Array.from(button.childNodes, node => node.cloneNode(true)));
-      dialog.querySelector('#preview-title').textContent = button.closest('.art-card').querySelector('h3').textContent;
-      dialog.showModal();
-    });
-    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-  </script>
+  <dialog class="owner-dialog" id="owner-dialog" aria-labelledby="owner-title">
+    <button class="dialog-close" type="button" id="owner-close">Close ✕</button>
+    <h2 id="owner-title">Owner editor</h2>
+    <div id="owner-login">
+      <p>Sign in with a GitHub access token for this gallery. Use a fine-grained token limited to the <strong>Tippy452/art-web</strong> repository with <strong>Contents: read and write</strong> permission. It stays in this tab's memory and is never saved by the site.</p>
+      <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a GitHub access token</a></p>
+      <form id="login-form">
+        <label for="owner-token">GitHub access token</label>
+        <input id="owner-token" type="password" autocomplete="off" required />
+        <button class="upload" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div id="owner-editor" hidden>
+      <p>Changes are saved to GitHub. The public website updates after GitHub Pages finishes rebuilding.</p>
+      <form id="art-form">
+        <label for="art-select">Artwork</label>
+        <select id="art-select"><option value="new">Add new artwork</option></select>
+        <label for="art-title">Title</label>
+        <input id="art-title" required maxlength="200" />
+        <label for="art-alt">Image description</label>
+        <input id="art-alt" required maxlength="500" />
+        <label for="art-category">Category</label>
+        <select id="art-category">
+          <option value="uploads">Your uploads</option>
+          <option value="characters">Characters</option>
+          <option value="horror">Horror</option>
+          <option value="animals">Animals</option>
+          <option value="tattoos">Tattoo art</option>
+          <option value="seasonal">Seasonal</option>
+          <option value="sketchbook">Sketchbook</option>
+        </select>
+        <label for="art-file">Image (required for new artwork; optional when editing)</label>
+        <input id="art-file" type="file" accept="image/jpeg,image/png,image/webp" />
+        <button class="upload" id="save-art" type="submit">Save artwork</button>
+        <button class="filter" id="owner-signout" type="button">Sign out</button>
+      </form>
+    </div>
+    <p class="owner-status" id="owner-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="gallery.js"></script>
 </body>
 </html>
