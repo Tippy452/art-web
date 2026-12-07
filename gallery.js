@@ -110,13 +110,6 @@
   }
 
   document.getElementById('owner-button').addEventListener('click', openOwnerEditor);
-  document.getElementById('upload-button').addEventListener('click', () => {
-    if (token) {
-      select.value = 'new';
-      populateEditor();
-    }
-    openOwnerEditor();
-  });
   document.getElementById('owner-close').addEventListener('click', () => ownerDialog.close());
 
   async function github(path, options = {}) {
