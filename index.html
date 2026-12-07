@@ -184,6 +184,9 @@
     .section-heading .eyebrow { color: var(--accent); }
     .section-heading h2 { font: bold clamp(36px, 5vw, 52px) "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: -.025em; line-height: 1.1; margin: 12px 0; }
     .section-heading p, .about p { color: #596a7c; line-height: 1.7; }
+    .mascot-pals { display: flex; justify-content: center; align-items: end; gap: 8px; margin-top: 12px; }
+    .mascot-pals svg { width: 82px; height: 64px; animation: mascot-bob 3s ease-in-out infinite alternate; }
+    .mascot-pals svg + svg { animation-delay: -1.5s; }
     .gallery-note { color: var(--note-color); line-height: 1.7; }
     .gallery-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-bottom: 28px; }
     .filter { border: 1px solid #f3d9e3; background: white; color: var(--ink); border-radius: 999px; padding: 11px 17px; font-weight: 700; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
@@ -220,6 +223,10 @@
       from { transform: translate3d(0, 0, 0) rotate(0deg); }
       to { transform: translate3d(24px, calc(100vh + 6rem), 0) rotate(120deg); }
     }
+    @keyframes mascot-bob {
+      from { transform: translateY(0) rotate(-2deg); }
+      to { transform: translateY(-4px) rotate(2deg); }
+    }
     @media (hover: hover) {
       .filter:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(151, 110, 142, .14); }
       .art-card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(151, 110, 142, .18); }
@@ -228,6 +235,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .heading-spark { animation: none; }
+      .mascot-pals svg { animation: none; }
       .theme-effects { display: none; }
       .filter, .art-card, .art-preview img { transition: none; }
     }
@@ -263,6 +271,30 @@
           <div class="eyebrow">A LITTLE WORLD OF ART ✦</div>
           <h2>A Gallery by Ṣ̌aŧuřn</h2>
           <p>Explore original characters, spooky art, animals, tattoo designs, and sketches.</p>
+          <div class="mascot-pals" role="img" aria-label="A smiling little shark and duck">
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <path d="M68 37 91 23 85 41 92 56 68 50Z" fill="#8dbbd1" stroke="#527b91" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M35 28 44 8 54 28Z" fill="#8dbbd1" stroke="#527b91" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M10 44C13 26 31 22 49 25c16 2 28 9 29 18-1 14-17 21-36 21C24 64 12 57 10 44Z" fill="#a5d2e5" stroke="#527b91" stroke-width="2.5"/>
+              <path d="M14 48c7 12 20 16 31 16 13 0 22-4 28-11-18 4-40 4-59-5Z" fill="#eaf7fb"/>
+              <path d="m43 52 11 13 1-14Z" fill="#8dbbd1" stroke="#527b91" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="27" cy="40" r="3" fill="#26384d"/><circle cx="26" cy="39" r="1" fill="#fff"/>
+              <circle cx="19" cy="46" r="3" fill="#f3a5b3" opacity=".8"/>
+              <path d="M25 51q5 5 10 0" fill="none" stroke="#527b91" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="10" cy="21" r="3" fill="none" stroke="#8dbbd1" stroke-width="2"/>
+            </svg>
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <path d="M70 42q16-10 11 9l-8 7Z" fill="#f4cb59" stroke="#b48b39" stroke-width="2.5"/>
+              <ellipse cx="50" cy="49" rx="29" ry="19" fill="#ffe18b" stroke="#b48b39" stroke-width="2.5"/>
+              <circle cx="34" cy="30" r="17" fill="#ffe18b" stroke="#b48b39" stroke-width="2.5"/>
+              <path d="M19 31 7 35l12 5Z" fill="#f2a35d" stroke="#c77d44" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M43 47q11-8 21 0-5 11-17 10" fill="#f6cd68" stroke="#c9a04b" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="30" cy="29" r="2.8" fill="#26384d"/><circle cx="29" cy="28" r=".9" fill="#fff"/>
+              <circle cx="36" cy="36" r="3" fill="#f3a5b3" opacity=".75"/>
+              <path d="M43 68v4m13-4v4" stroke="#d48b4c" stroke-width="3" stroke-linecap="round"/>
+              <path d="M33 13q3-5 6-3" fill="none" stroke="#b48b39" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
         </div>
         <div class="gallery-tools" aria-label="Gallery filters">
           <button class="filter" type="button" data-filter="all" aria-pressed="true">All art</button>
