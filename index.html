@@ -20,7 +20,7 @@
       color: var(--ink);
       background: #fff;
     }
-    .shell { max-width: 1180px; margin: auto; padding: 0 34px; }
+    .shell { position: relative; z-index: 1; max-width: 1180px; margin: auto; padding: 0 34px; }
     nav {
       height: 92px;
       display: flex;
@@ -142,6 +142,28 @@
       --panel-one: #eae8e1; --panel-two: #faf7ef; --panel-three: #f1e7d8;
       --accent: #5e5960; --accent-soft: #e9e6df; --accent-border: #aaa39a; --preview-bg: #f6f4ee;
     }
+    .theme-effects { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .theme-particle {
+      position: absolute; top: -3rem; left: var(--x); color: var(--accent);
+      font-size: var(--size); opacity: .3; animation: drift var(--duration) linear var(--delay) infinite;
+    }
+    .theme-particle::before { content: "○"; }
+    body[data-theme="characters"] .theme-particle::before { content: "✦"; }
+    body[data-theme="horror"] .theme-particle { color: #e3c9e6; }
+    body[data-theme="horror"] .theme-particle::before { content: "☾"; }
+    body[data-theme="animals"] .theme-particle::before { content: "❧"; }
+    body[data-theme="tattoos"] .theme-particle::before { content: "✧"; }
+    body[data-theme="seasonal"] .theme-particle::before { content: "❄"; }
+    body[data-theme="seasonal"] .theme-particle:nth-child(even)::before { content: "🍂"; }
+    body[data-theme="sketchbook"] .theme-particle::before { content: "✎"; }
+    .theme-particle:nth-child(1) { --x: 4%; --size: 22px; --duration: 19s; --delay: -2s; }
+    .theme-particle:nth-child(2) { --x: 16%; --size: 17px; --duration: 23s; --delay: -14s; }
+    .theme-particle:nth-child(3) { --x: 29%; --size: 24px; --duration: 21s; --delay: -7s; }
+    .theme-particle:nth-child(4) { --x: 42%; --size: 18px; --duration: 25s; --delay: -20s; }
+    .theme-particle:nth-child(5) { --x: 57%; --size: 20px; --duration: 20s; --delay: -12s; }
+    .theme-particle:nth-child(6) { --x: 71%; --size: 23px; --duration: 24s; --delay: -3s; }
+    .theme-particle:nth-child(7) { --x: 84%; --size: 16px; --duration: 18s; --delay: -10s; }
+    .theme-particle:nth-child(8) { --x: 95%; --size: 21px; --duration: 22s; --delay: -17s; }
     button, input, select { font-family: inherit; }
     .order-btn, .primary { display: inline-block; text-decoration: none; }
     .order-btn { background: #ef9eb9; }
@@ -194,6 +216,10 @@
       from { transform: translateY(0) scale(.9); opacity: .65; }
       to { transform: translateY(-7px) scale(1.1); opacity: 1; }
     }
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) rotate(0deg); }
+      to { transform: translate3d(24px, calc(100vh + 6rem), 0) rotate(120deg); }
+    }
     @media (hover: hover) {
       .filter:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(151, 110, 142, .14); }
       .art-card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(151, 110, 142, .18); }
@@ -202,6 +228,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .heading-spark { animation: none; }
+      .theme-effects { display: none; }
       .filter, .art-card, .art-preview img { transition: none; }
     }
     @media (max-width: 800px) {
@@ -218,6 +245,12 @@
   </style>
 </head>
 <body data-theme="all">
+  <div class="theme-effects" aria-hidden="true">
+    <span class="theme-particle"></span><span class="theme-particle"></span>
+    <span class="theme-particle"></span><span class="theme-particle"></span>
+    <span class="theme-particle"></span><span class="theme-particle"></span>
+    <span class="theme-particle"></span><span class="theme-particle"></span>
+  </div>
   <div class="shell">
     <div class="owner-bar">
       <button class="filter" type="button" id="owner-button">Owner login</button>
