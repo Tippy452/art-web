@@ -1,8 +1,6 @@
 'use strict';
 
 (() => {
-  const repo = 'Tippy452/art-web';
-  const api = 'https://api.github.com';
   const categories = {
     characters: 'Characters',
     horror: 'Horror',
@@ -18,7 +16,8 @@
   const ownerDialog = document.getElementById('owner-dialog');
   const loginForm = document.getElementById('login-form');
   const artForm = document.getElementById('art-form');
-  const tokenInput = document.getElementById('owner-token');
+  const usernameInput = document.getElementById('owner-username');
+  const passwordInput = document.getElementById('owner-password');
   const select = document.getElementById('art-select');
   const titleInput = document.getElementById('art-title');
   const altInput = document.getElementById('art-alt');
@@ -26,9 +25,8 @@
   const fileInput = document.getElementById('art-file');
   const ownerStatus = document.getElementById('owner-status');
   let activeFilter = 'all';
-  let token = '';
   let ownerArt = [];
-  let gallerySha = '';
+  let galleryRevision = '';
 
   function applyFilter(filter) {
     activeFilter = filter;
@@ -126,34 +124,18 @@
   document.getElementById('owner-button').addEventListener('click', openOwnerEditor);
   document.getElementById('owner-close').addEventListener('click', () => ownerDialog.close());
 
-  async function github(path, options = {}) {
-    const response = await fetch(`${api}${path}`, {
-      ...options,
-      headers: {
-        Accept: 'application/vnd.github+json',
-        Authorization: `Bearer ${token}`,
-        'X-GitHub-Api-Version': '2022-11-28',
-        ...(options.body ? { 'Content-Type': 'application/json' } : {})
-      }
+  async function serverRequest(path, body) {
+    const response = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
     });
     const data = await response.json();
     if (!response.ok) {
       if (response.status === 409) throw new Error('The gallery changed elsewhere. Sign out and sign in again before retrying.');
-      throw new Error(`GitHub request failed (${response.status}): ${data.message || 'Unknown error'}`);
+      throw new Error(data.message || `Server request failed (HTTP ${response.status}).`);
     }
     return data;
-  }
-
-  function decodeText(base64) {
-    const binary = atob(base64.replace(/\s/g, ''));
-    return new TextDecoder().decode(Uint8Array.from(binary, character => character.charCodeAt(0)));
-  }
-
-  function encodeText(text) {
-    const bytes = new TextEncoder().encode(text);
-    let binary = '';
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    return btoa(binary);
   }
 
   function populateSelect() {
@@ -177,34 +159,32 @@
     event.preventDefault();
     const button = loginForm.querySelector('button');
     button.disabled = true;
-    ownerStatus.textContent = 'Checking GitHub access…';
-    token = tokenInput.value.trim();
-    tokenInput.value = '';
+    ownerStatus.textContent = 'Signing in…';
     try {
-      await github('/user');
-      const repository = await github(`/repos/${repo}`);
-      if (!repository.permissions || !repository.permissions.push) throw new Error('This GitHub account does not have permission to edit the gallery repository.');
-      const data = await github(`/repos/${repo}/contents/gallery.json?ref=main`);
-      const items = JSON.parse(decodeText(data.content));
-      if (!Array.isArray(items) || !data.sha) throw new Error('GitHub returned invalid gallery data.');
-      ownerArt = items;
-      gallerySha = data.sha;
+      const data = await serverRequest('/api/login', { username: usernameInput.value, password: passwordInput.value });
+      ownerArt = data.items;
+      galleryRevision = data.revision;
       populateSelect();
       document.getElementById('owner-login').hidden = true;
       document.getElementById('owner-editor').hidden = false;
       ownerStatus.textContent = 'Signed in. Select artwork to edit, or add a new image.';
     } catch (error) {
-      token = '';
       ownerStatus.textContent = `Sign-in failed: ${error.message}`;
     } finally {
+      passwordInput.value = '';
       button.disabled = false;
     }
   });
 
-  document.getElementById('owner-signout').addEventListener('click', () => {
-    token = '';
+  document.getElementById('owner-signout').addEventListener('click', async () => {
+    try {
+      await serverRequest('/api/logout', {});
+    } catch (error) {
+      ownerStatus.textContent = `Sign-out failed: ${error.message}`;
+      return;
+    }
     ownerArt = [];
-    gallerySha = '';
+    galleryRevision = '';
     artForm.reset();
     document.getElementById('owner-login').hidden = false;
     document.getElementById('owner-editor').hidden = true;
@@ -243,54 +223,32 @@
     }
   }
 
-  async function putFile(path, content, message, sha) {
-    const body = { message, content, branch: 'main' };
-    if (sha) body.sha = sha;
-    return github(`/repos/${repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`, {
-      method: 'PUT',
-      body: JSON.stringify(body)
-    });
-  }
-
   artForm.addEventListener('submit', async event => {
     event.preventDefault();
     const file = fileInput.files[0];
     const index = select.value === 'new' ? -1 : Number(select.value);
-    let uploadedFiles = false;
     const controls = artForm.querySelectorAll('input, select, button');
     controls.forEach(control => { control.disabled = true; });
-    ownerStatus.textContent = 'Saving artwork to GitHub…';
+    ownerStatus.textContent = 'Saving artwork…';
     try {
       if (file && !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Choose a JPEG, PNG, or WebP image.');
       if (file && file.size > 20 * 1024 * 1024) throw new Error('The image must be 20 MB or smaller.');
       if (index < 0 && !file) throw new Error('Choose an image for the new artwork.');
-      const item = index < 0 ? {} : { ...ownerArt[index] };
-      item.title = titleInput.value.trim();
-      item.alt = altInput.value.trim();
-      item.category = categoryInput.value;
+      const item = { title: titleInput.value.trim(), alt: altInput.value.trim(), category: categoryInput.value };
       if (!item.title || !item.alt || !categories[item.category]) throw new Error('Enter a title, description, and category.');
+      let image = null;
       if (file) {
-        const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
-        const id = crypto.randomUUID();
-        const imagePath = `art/${id}.${extension}`;
-        const thumbnailPath = `thumbnails/${id}.jpg`;
         const thumbnail = await makeThumbnail(file);
-        await putFile(imagePath, await fileToBase64(file), 'Add gallery image');
-        uploadedFiles = true;
-        await putFile(thumbnailPath, await fileToBase64(thumbnail), 'Add gallery preview');
-        item.image = imagePath;
-        item.thumbnail = thumbnailPath;
+        image = { type: file.type, content: await fileToBase64(file), thumbnail: await fileToBase64(thumbnail) };
       }
-      const updated = ownerArt.slice();
-      if (index < 0) updated.unshift(item);
-      else updated[index] = item;
-      const result = await putFile('gallery.json', encodeText(`${JSON.stringify(updated, null, 2)}\n`), 'Update gallery artwork', gallerySha);
-      ownerArt = updated;
-      gallerySha = result.content.sha;
+      const result = await serverRequest('/api/artwork', { index, item, image, revision: galleryRevision });
+      ownerArt = result.items;
+      galleryRevision = result.revision;
+      renderGallery(ownerArt);
       populateSelect();
-      ownerStatus.textContent = 'Saved to GitHub. The public gallery will update after GitHub Pages finishes rebuilding.';
+      ownerStatus.textContent = 'Artwork saved.';
     } catch (error) {
-      ownerStatus.textContent = `Could not save artwork: ${error.message}${uploadedFiles ? ' Image files were uploaded but the gallery may not have been updated; retrying may leave unused files in the repository.' : ''}`;
+      ownerStatus.textContent = `Could not save artwork: ${error.message}`;
     } finally {
       controls.forEach(control => { control.disabled = false; });
     }

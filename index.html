@@ -368,16 +368,17 @@
     <button class="dialog-close" type="button" id="owner-close">Close ✕</button>
     <h2 id="owner-title">Owner editor</h2>
     <div id="owner-login">
-      <p>Sign in with a GitHub access token for this gallery. Use a fine-grained token limited to the <strong>Tippy452/art-web</strong> repository with <strong>Contents: read and write</strong> permission. It stays in this tab's memory and is never saved by the site.</p>
-      <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a GitHub access token</a></p>
+      <p>Sign in with the owner account configured on the server.</p>
       <form id="login-form">
-        <label for="owner-token">GitHub access token</label>
-        <input id="owner-token" type="password" autocomplete="off" required />
+        <label for="owner-username">Username</label>
+        <input id="owner-username" autocomplete="username" required />
+        <label for="owner-password">Password</label>
+        <input id="owner-password" type="password" autocomplete="current-password" required />
         <button class="upload" type="submit">Sign in</button>
       </form>
     </div>
     <div id="owner-editor" hidden>
-      <p>Select existing artwork to update its title, description, category, or image. Leave the image field blank to keep the current image. Changes save to GitHub and appear after Pages rebuilds.</p>
+      <p>Select existing artwork to update its title, description, category, or image. Leave the image field blank to keep the current image. Changes are saved on the server.</p>
       <form id="art-form">
         <label for="art-select">Choose artwork to edit or add</label>
         <select id="art-select"><option value="new">Add new artwork</option></select>
