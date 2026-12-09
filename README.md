@@ -7,7 +7,7 @@ node server\setup.js
 node server\server.js
 ```
 
-Choose an owner username and a unique password of at least 12 characters during setup. The password is not displayed while typing. Visit http://127.0.0.1:3000 and use **Owner login** to edit or add artwork. Do not open the HTML file directly or use a static-only host: the editor requires this server.
+Choose an owner username and a unique password of at least 12 characters during setup. Asterisks appear instead of the password as you type. Visit http://127.0.0.1:3000 and use **Owner login** to edit or add artwork. Do not open the HTML file directly or use a static-only host: the editor requires this server.
 
 The account's salted password hash is stored in `server\data\owner.json`; the password itself is not stored. Keep that folder private and back it up securely. To change the account, stop the server, remove that specific file, run setup again, and restart the server. Restarting also signs out all active sessions.
 

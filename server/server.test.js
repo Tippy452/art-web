@@ -10,6 +10,40 @@ const { spawn } = require('node:child_process');
 const readline = require('node:readline');
 const { once } = require('node:events');
 
+test('setup shows password progress without displaying the password', { timeout: 10000 }, async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'art-setup-test-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const script = path.join(directory, 'setup.js');
+  await fs.copyFile(path.join(__dirname, 'setup.js'), script);
+  const child = spawn(process.execPath, ['-e',
+    'process.stdin.isTTY = true; process.stdin.setRawMode = () => {}; process.stdout.isTTY = true; require(process.argv[1]);',
+    script], { stdio: ['pipe', 'pipe', 'pipe'] });
+  t.after(() => { if (child.exitCode === null) child.kill(); });
+  let output = '';
+  let errors = '';
+  child.stdout.on('data', chunk => { output += chunk.toString(); });
+  child.stderr.on('data', chunk => { errors += chunk.toString(); });
+  async function waitFor(text) {
+    while (!output.includes(text)) {
+      if (child.exitCode !== null) throw new Error(`Setup exited early: ${errors}`);
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+  }
+  await waitFor('Owner username: ');
+  child.stdin.write('test-owner\r');
+  await waitFor('Owner password (at least 12 characters): ');
+  child.stdin.write('test-password-123\r');
+  await waitFor('Confirm password: ');
+  child.stdin.write('test-password-123\r');
+  const [code] = await once(child, 'exit');
+  assert.equal(code, 0, errors);
+  assert.match(output, /\*{17}/);
+  assert.doesNotMatch(output, /test-password-123/);
+  const owner = JSON.parse(await fs.readFile(path.join(directory, 'data', 'owner.json'), 'utf8'));
+  assert.equal(owner.username, 'test-owner');
+  assert.equal(owner.hash, crypto.scryptSync('test-password-123', owner.salt, 64).toString('hex'));
+});
+
 test('owner login protects persistent gallery edits and sign-out', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'art-gallery-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));

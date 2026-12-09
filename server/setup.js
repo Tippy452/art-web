@@ -17,18 +17,27 @@ async function main() {
   });
   const rl = readline.createInterface({ input: process.stdin, output, terminal: true });
   const question = text => new Promise(resolve => rl.question(text, resolve));
+  const passwordQuestion = prompt => new Promise(resolve => {
+    process.stdout.write(prompt);
+    muted = true;
+    let active = true;
+    const showProgress = () => {
+      if (active) process.stdout.write(`\r${prompt}${'*'.repeat([...rl.line].length)}\x1b[K`);
+    };
+    process.stdin.on('keypress', showProgress);
+    rl.question('', answer => {
+      active = false;
+      process.stdin.removeListener('keypress', showProgress);
+      muted = false;
+      process.stdout.write('\n');
+      resolve(answer);
+    });
+  });
   let username, password, confirmation;
   try {
     username = (await question('Owner username: ')).trim();
-    process.stdout.write('Owner password (at least 12 characters): ');
-    muted = true;
-    password = await question('');
-    muted = false;
-    process.stdout.write('\nConfirm password: ');
-    muted = true;
-    confirmation = await question('');
-    muted = false;
-    process.stdout.write('\n');
+    password = await passwordQuestion('Owner password (at least 12 characters): ');
+    confirmation = await passwordQuestion('Confirm password: ');
   } finally {
     rl.close();
   }
