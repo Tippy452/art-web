@@ -206,6 +206,35 @@
     .card-copy h3 { margin: 0; color: #2d2433; font: 700 18px/1.3 "Segoe UI", "Trebuchet MS", sans-serif; letter-spacing: -.025em; }
     .card-copy p { width: fit-content; margin: 0; padding: 5px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .gallery-note { text-align: center; font-size: 13px; }
+    .store-section { margin: 0 0 70px; }
+    .store-card {
+      display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 30px;
+      position: relative; overflow: hidden; padding: 38px 48px;
+      border: 1px solid var(--art-border); border-radius: 30px;
+      background: linear-gradient(120deg, var(--panel-one), var(--panel-two) 58%, var(--panel-three));
+      box-shadow: 0 16px 38px var(--art-shadow);
+    }
+    .store-copy { position: relative; z-index: 1; }
+    .store-eyebrow { color: var(--accent); font-size: 12px; font-weight: 900; letter-spacing: .18em; }
+    .store-card h2 { margin: 10px 0; color: var(--art-title); font: 750 clamp(28px, 4vw, 40px)/1.1 "Segoe UI", "Trebuchet MS", sans-serif; letter-spacing: -.04em; }
+    .store-card p { max-width: 530px; margin: 0; color: var(--art-copy); line-height: 1.7; }
+    .store-status {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 9px 14px;
+      border: 1px solid var(--accent-border); border-radius: 999px;
+      background: var(--art-surface); color: var(--accent); font-size: 12px; font-weight: 900;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .store-status::before { content: "✦"; font-size: 14px; }
+    .store-art {
+      display: grid; place-items: center; width: 170px; height: 170px; justify-self: center;
+      border: 1px solid var(--art-border); border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, var(--art-surface), var(--accent-soft));
+      color: var(--accent); transform: rotate(4deg);
+    }
+    .store-art svg { width: 112px; height: 112px; filter: drop-shadow(0 8px 8px rgba(80, 50, 80, .14)); }
+    .store-art .store-bag { fill: currentColor; }
+    .store-art .store-bag-detail { fill: none; stroke: var(--art-surface); stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; }
+    .store-art .store-heart { fill: var(--art-surface); }
     .about { text-align: center; background: linear-gradient(135deg, var(--panel-two), var(--panel-one)); border-radius: 30px; padding: 45px 24px; margin-bottom: 60px; }
     .about h2 { font: 700 36px/1.1 "Segoe UI", "Trebuchet MS", sans-serif; letter-spacing: -.035em; margin: 10px 0; }
     .about p { max-width: 520px; margin: 0 auto 20px; }
@@ -263,6 +292,10 @@
     @media (max-width: 640px) {
       .section-heading { padding: 38px 25px 85px; }
       .mascot-pals svg { bottom: 16px; }
+      .store-card { grid-template-columns: 1fr; justify-items: center; gap: 22px; padding: 32px 24px; text-align: center; }
+      .store-card p { margin: 0 auto; }
+      .store-art { width: 130px; height: 130px; }
+      .store-art svg { width: 90px; height: 90px; }
     }
     @media (max-width: 480px) {
       .gallery-grid { grid-template-columns: 1fr; }
@@ -348,6 +381,23 @@
         </div>
         <p class="gallery-note">Small previews help the gallery load faster. Open an image to see the original artwork.</p>
         <p class="gallery-note" id="gallery-status" role="status"></p>
+      </section>
+      <section class="store-section" id="store" aria-labelledby="store-title">
+        <div class="store-card">
+          <div class="store-copy">
+            <div class="store-eyebrow">A LITTLE SOMETHING IS BREWING</div>
+            <h2 id="store-title">The art shop is on its way</h2>
+            <p>A cozy little place for art-inspired treasures is in the works. Check back soon for something special!</p>
+            <span class="store-status">Coming soon...</span>
+          </div>
+          <div class="store-art" aria-hidden="true">
+            <svg viewBox="0 0 140 140" focusable="false">
+              <path class="store-bag" d="M38 48h64l-7 66H45z"/>
+              <path class="store-bag-detail" d="M52 50V39a18 18 0 0 1 36 0v11"/>
+              <path class="store-heart" d="M70 91s-19-11-19-24c0-10 13-14 19-4 6-10 19-6 19 4 0 13-19 24-19 24Z"/>
+            </svg>
+          </div>
+        </div>
       </section>
       <section class="about" id="about">
         <div class="eyebrow">MEET THE CREATOR ✦</div>

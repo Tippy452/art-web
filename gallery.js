@@ -30,6 +30,23 @@
   let ownerArt = [];
   let galleryRevision = '';
 
+  const particles = document.querySelectorAll('.theme-particle');
+  document.addEventListener('click', event => {
+    if (event.detail === 0 || document.querySelector('dialog[open]') ||
+        event.target.closest('button, a, input, select, textarea, .art-card')) return;
+    for (const particle of particles) {
+      if (particle.classList.contains('is-popping')) continue;
+      const bounds = particle.getBoundingClientRect();
+      const padding = event.pointerType === 'touch' ? 8 : 0;
+      if (event.clientX >= bounds.left - padding && event.clientX <= bounds.right + padding &&
+          event.clientY >= bounds.top - padding && event.clientY <= bounds.bottom + padding) {
+        particle.classList.add('is-popping');
+        setTimeout(() => particle.classList.remove('is-popping'), 900);
+        break;
+      }
+    }
+  });
+
   function applyFilter(filter) {
     activeFilter = filter;
     document.body.dataset.theme = filter;
