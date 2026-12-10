@@ -218,6 +218,23 @@
     .upload { background: var(--ink); color: white; border: 0; border-radius: 999px; padding: 12px 19px; font-weight: 800; cursor: pointer; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .art-card { border: 1px solid rgba(255, 255, 255, .9); border-radius: 22px; background: rgba(255, 255, 255, .94); overflow: hidden; box-shadow: 0 10px 28px rgba(56, 38, 63, .1); transition: transform .1s ease-out, box-shadow .25s ease; transform-style: preserve-3d; }
+    .art-card[data-category] {
+      --card-color: #edf4ff; --card-border: #b8cce5; --card-ink: #263d59;
+      --card-accent: #385e87; --card-badge: #d7e8f9;
+      border-color: var(--card-border);
+    }
+    .art-card[data-category="characters"] { --card-color: #f9e6f4; --card-border: #dbb3d2; --card-ink: #482c45; --card-accent: #7c376b; --card-badge: #efd0e6; }
+    .art-card[data-category="horror"] { --card-color: #3a2a3b; --card-border: #865c78; --card-ink: #fff1f7; --card-accent: #fff1f7; --card-badge: #6b4059; }
+    .art-card[data-category="animals"] { --card-color: #e4f2df; --card-border: #a9cba9; --card-ink: #2a4733; --card-accent: #34633e; --card-badge: #cde5c8; }
+    .art-card[data-category="tattoos"] { --card-color: #f6e8d8; --card-border: #d8b99a; --card-ink: #4a3529; --card-accent: #70452f; --card-badge: #ebd4bd; }
+    .art-card[data-category="seasonal"] { --card-color: #fff0d9; --card-border: #e0bf91; --card-ink: #523933; --card-accent: #84463d; --card-badge: #f5d9bb; }
+    .art-card[data-category="sketchbook"] { --card-color: #edeaf4; --card-border: #c9c1d6; --card-ink: #3c3747; --card-accent: #5d506f; --card-badge: #ded7ea; }
+    .art-card[data-category] .art-preview { background: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, .6), transparent 55%), var(--card-color); }
+    .art-card[data-category] .card-copy {
+      background: radial-gradient(circle at 90% 15%, rgba(255, 255, 255, .2) 0 3px, transparent 4px) 0 0 / 23px 23px, var(--card-color);
+    }
+    .art-card[data-category] .card-copy h3 { color: var(--card-ink); }
+    .art-card[data-category] .card-copy p { color: var(--card-accent); background: var(--card-badge); }
     .art-preview { width: 100%; aspect-ratio: 1 / 1; padding: 12px; border: 0; background: radial-gradient(circle at 20% 10%, #fff, transparent 55%), var(--preview-bg); cursor: pointer; display: grid; place-items: center; overflow: hidden; }
     .art-preview img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
     .card-copy { display: grid; justify-items: start; gap: 10px; padding: 18px 20px 20px; }
