@@ -101,6 +101,19 @@
     .stat:last-child { border:0; } .stat b { font-family:Georgia,serif;font-size:28px; } .stat span { color:#7a8da0;font-size:13px; }
    
     html { scroll-behavior: smooth; }
+    html::-webkit-scrollbar { width: 14px; }
+    html::-webkit-scrollbar-track { background: #fff3f8; }
+    html::-webkit-scrollbar-thumb {
+      border: 3px solid #fff3f8; border-radius: 999px;
+      background: linear-gradient(#f7c4d6, #e99dbb);
+    }
+    html::-webkit-scrollbar-thumb:hover { background: #dd86a8; }
+    @supports (-moz-appearance: none) {
+      html { scrollbar-color: #e99dbb #fff3f8; }
+    }
+    @media (forced-colors: active) {
+      html { scrollbar-color: auto; }
+    }
     body {
       --canvas: #fffafd; --glow-one: #e8f4ff; --glow-two: #ffe8f0;
       --panel-one: #eaf5ff; --panel-two: #fff4f8; --panel-three: #fff8e9;
@@ -200,6 +213,7 @@
     .gallery-note { color: var(--note-color); line-height: 1.7; }
     .gallery-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-bottom: 28px; }
     .filter { border: 1px solid #f3d9e3; background: white; color: var(--ink); border-radius: 999px; padding: 11px 17px; font-weight: 700; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+    a.filter { text-decoration: none; }
     .filter[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-border); box-shadow: 0 4px 12px rgba(90, 75, 85, .12); }
     .upload { background: var(--ink); color: white; border: 0; border-radius: 999px; padding: 12px 19px; font-weight: 800; cursor: pointer; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -358,6 +372,7 @@
           <button class="filter" type="button" data-filter="seasonal" aria-pressed="false">Seasonal</button>
           <button class="filter" type="button" data-filter="sketchbook" aria-pressed="false">Sketchbook</button>
           <button class="filter" type="button" data-filter="horror" aria-pressed="false">Horror</button>
+          <a class="filter" href="#store">Coming soon...</a>
         </div>
         <div class="gallery-grid" id="gallery-grid">
           <article class="art-card" data-category="seasonal"><button class="art-preview" type="button" aria-label="Preview Holiday Gift Portrait"><img src="thumbnails/Untitled318_20261105013419.png.jpg?v=20261207" data-original="art/Untitled318_20261105013419.png" alt="Anime-inspired character holding a gift in front of a decorated Christmas tree" loading="lazy" decoding="async" /></button><div class="card-copy"><h3>Holiday Gift Portrait</h3><p>Seasonal</p></div></article>
