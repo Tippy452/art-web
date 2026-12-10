@@ -236,8 +236,14 @@
     .art-card[data-category="horror"] .card-copy { background: var(--card-color); }
     .art-card[data-category] .card-copy h3 { color: var(--card-ink); }
     .art-card[data-category] .card-copy p { color: var(--card-accent); background: var(--card-badge); }
-    .art-preview { width: 100%; aspect-ratio: 1 / 1; padding: 12px; border: 0; background: radial-gradient(circle at 20% 10%, #fff, transparent 55%), var(--preview-bg); cursor: pointer; display: grid; place-items: center; overflow: hidden; }
+    .art-preview { position: relative; width: 100%; aspect-ratio: 1 / 1; padding: 12px; border: 0; background: radial-gradient(circle at 20% 10%, #fff, transparent 55%), var(--preview-bg); cursor: pointer; display: grid; place-items: center; overflow: hidden; }
     .art-preview img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
+    .art-preview::after, .dialog-art::after {
+      content: "© Ṣ̌aŧuřn"; position: absolute; right: 16px; bottom: 16px; z-index: 1;
+      padding: 4px 8px; border-radius: 999px; background: rgba(32, 24, 35, .72);
+      color: #fff; font: 600 11px/1.3 "Segoe UI", "Trebuchet MS", sans-serif;
+      pointer-events: none;
+    }
     .card-copy { display: grid; justify-items: start; gap: 10px; padding: 18px 20px 20px; }
     .card-copy h3 { margin: 0; color: #2d2433; font: 700 18px/1.3 "Segoe UI", "Trebuchet MS", sans-serif; letter-spacing: -.025em; }
     .card-copy p { width: fit-content; margin: 0; padding: 5px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
@@ -276,8 +282,9 @@
     dialog { border: 0; border-radius: 24px; padding: 18px; max-width: min(90vw, 600px); color: var(--ink); }
     dialog::backdrop { background: rgba(38, 56, 77, .7); }
     .dialog-close { display: block; margin: 0 0 12px auto; border: 0; background: #fff0f5; border-radius: 999px; padding: 9px 15px; cursor: pointer; }
-    .dialog-art { width: min(75vw, 500px); max-height: 70vh; aspect-ratio: 1; display: grid; place-items: center; border-radius: 16px; overflow: hidden; background: #faf7f9; }
+    .dialog-art { position: relative; width: min(75vw, 500px); max-height: 70vh; aspect-ratio: 1; display: grid; place-items: center; border-radius: 16px; overflow: hidden; background: #faf7f9; }
     .dialog-art img { width: 100%; height: 100%; object-fit: contain; }
+    .site-footer { padding: 0 0 30px; text-align: center; color: var(--art-copy); font-size: 13px; }
     .owner-dialog { width: min(90vw, 560px); max-height: 85vh; overflow-y: auto; }
     .owner-dialog label { display: block; font-weight: 700; margin: 14px 0 5px; }
     .owner-dialog input, .owner-dialog select { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #d5c7d0; border-radius: 8px; }
@@ -443,6 +450,7 @@
         <p class="contact-note" id="inquiry-notice" role="status" aria-live="polite" hidden></p>
       </section>
     </main>
+    <footer class="site-footer">© Ṣ̌aŧuřn. All rights reserved.</footer>
   </div>
   <dialog id="preview-dialog" aria-labelledby="preview-title">
     <button class="dialog-close" type="button">Close ✕</button>
