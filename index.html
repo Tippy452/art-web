@@ -147,7 +147,11 @@
       position: absolute; top: -3rem; left: var(--x); color: var(--accent);
       font-size: calc(var(--size) * 1.15); opacity: .45; animation: drift var(--duration) linear var(--delay) infinite;
     }
-    .theme-particle::before { content: "○"; }
+    .theme-particle::before { content: "○"; display: inline-block; }
+    .theme-particle.is-popping::before { animation: particle-pop .3s ease-out forwards; }
+    @keyframes particle-pop {
+      to { transform: scale(1.8); opacity: 0; }
+    }
     body[data-theme="characters"] .theme-particle::before { content: "✦"; }
     body[data-theme="horror"] .theme-particle { color: #e3c9e6; }
     body[data-theme="horror"] .theme-particle::before { content: "☾"; }
@@ -277,6 +281,7 @@
       .heading-spark { animation: none; }
       .mascot-pals svg { animation: none; }
       .theme-particle { animation: none; top: 18%; }
+      .theme-particle.is-popping::before { animation: none; visibility: hidden; }
       .theme-particle:nth-child(3n + 2) { top: 48%; }
       .theme-particle:nth-child(3n) { top: 78%; }
       .filter, .art-card, .art-preview img { transition: none; } .art-card:hover, .art-card:focus-within { transform: none; } .art-card:hover .art-preview img, .art-card:focus-within .art-preview img { transform: none; }
